@@ -1,69 +1,207 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Loyalty Dashboard — AlFursan</title>
+<title>All Loyalty Offers</title>
 <style>
-:root{--green:#046a38;--ink:#111;--mut:#6b7280;--bg:#f5f5f7;--card:#fff;--line:#e8e8ec}
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:760px;margin:0 auto;padding:20px 16px 110px}
-header{display:flex;align-items:center;gap:12px}.logo{width:52px;height:52px;border-radius:14px;background:#fff;object-fit:contain;padding:6px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-h1{font-size:34px;letter-spacing:-.5px;margin:14px 0 4px}.sub{color:var(--mut);font-size:15px;line-height:1.45}
-.stats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0;font-size:14px;color:var(--mut)}.stats b{color:var(--ink);font-size:17px}
-.lang{margin-inline-start:auto;background:#111;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:600;cursor:pointer}
-.search{width:100%;padding:14px 16px;border:0;border-radius:14px;background:#e9e9ee;font-size:16px;margin:8px 0 12px;outline:none}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:0;background:#fff;border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.06);display:flex;align-items:center;gap:7px}
-.chip.on{background:#111;color:#fff}.chip img{width:18px;height:18px;border-radius:4px}
-.card{background:var(--card);border-radius:22px;overflow:hidden;margin:14px 0;box-shadow:0 4px 18px rgba(0,0,0,.06)}
-.hero{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;background:#eef}
-.tile{aspect-ratio:16/7;display:flex;align-items:center;justify-content:center;gap:14px;color:#fff;font-size:26px;font-weight:800;padding:20px;text-align:center}
-.tile img{width:64px;height:64px;border-radius:16px;background:#fff;padding:8px;object-fit:contain}
-.body{padding:16px 18px 18px}.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
-.meta img.plogo{width:26px;height:26px;border-radius:7px;object-fit:contain;background:#fff}
-.badge{display:inline-flex;align-items:center;gap:5px;background:#f0f0f4;border-radius:999px;padding:4px 10px;font-weight:600;color:#333}
-.badge img{width:15px;height:15px}
-h2{font-size:20px;line-height:1.3;margin:10px 0 6px}.sum{color:#444;line-height:1.55;font-size:15px}
-ul.det{margin:10px 0;padding-inline-start:20px;color:#333;line-height:1.6;font-size:14.5px}
-.view{display:inline-block;margin-top:8px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 18px}
-.prow{display:flex;align-items:center;gap:14px;background:#fff;border-radius:18px;padding:14px 16px;margin:10px 0;box-shadow:0 2px 10px rgba(0,0,0,.05);cursor:pointer}
-.prow img{width:46px;height:46px;border-radius:12px;object-fit:contain;background:#fff}.prow b{font-size:16.5px}.prow span{display:block;color:var(--mut);font-size:13px;margin-top:2px}
-.prow .n{margin-inline-start:auto;background:#eef6f1;color:var(--green);font-weight:800;border-radius:999px;padding:5px 11px}
-.empty{background:#fff;border-radius:18px;padding:34px 20px;text-align:center;color:var(--mut);margin:16px 0}
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));z-index:9}
-nav button{background:none;border:0;font-size:12.5px;font-weight:600;color:#8a8a93;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button.on{color:var(--green)}nav svg{width:24px;height:24px}
-.reader{position:fixed;inset:0;background:#fff;z-index:20;overflow:auto}
-.reader .bar{position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);padding:14px 16px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
-.reader iframe{width:100%;height:calc(100% - 60px);border:0}
-.back{background:#111;color:#fff;border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+:root{
+ --green:#003b2b; --green2:#00573f; --green3:#046a38;
+ --gold:#c6a15b; --gold2:#e3c98f; --sand:#efe9db; --sand2:#f7f3ea;
+ --ink:#12211b; --mut:#6f7a73; --card:#fff; --line:#e7e1d2;
+ --shadow:0 10px 30px rgba(0,59,43,.10); --shadow2:0 4px 16px rgba(0,59,43,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--sand2);color:var(--ink)}
+button{font-family:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px 118px}
+
+/* ---------- Hero header : Saudia identity ---------- */
+.herohead{margin:0 -16px;padding:calc(18px + env(safe-area-inset-top)) 20px 26px;color:#fff;position:relative;overflow:hidden;
+ background:linear-gradient(160deg,#002e21 0%,var(--green) 45%,var(--green2) 100%);
+ border-radius:0 0 34px 34px}
+.herohead::after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
+ border:1.5px solid rgba(198,161,91,.45);box-shadow:0 0 0 26px rgba(198,161,91,.07),0 0 0 58px rgba(198,161,91,.05)}
+.herohead::before{content:"";position:absolute;inset-inline-end:26px;bottom:-96px;width:170px;height:170px;border-radius:50%;
+ border:1px solid rgba(255,255,255,.14)}
+.toprow{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.logo{width:50px;height:50px;border-radius:15px;background:#fff;object-fit:contain;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.brand b{font-size:17px;letter-spacing:.2px;display:block}
+.brand span{font-size:13px;color:var(--gold2)}
+.lang{margin-inline-start:auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(227,201,143,.55);
+ border-radius:999px;padding:9px 17px;font-weight:700;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
+h1{font-size:31px;letter-spacing:-.4px;margin:20px 0 5px;font-weight:800;position:relative;z-index:1}
+.sub{color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.5;position:relative;z-index:1;max-width:34em}
+.updated{margin-top:12px;font-size:12.5px;color:var(--gold2);position:relative;z-index:1;display:flex;align-items:center;gap:7px}
+.updated::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(198,161,91,.25)}
+
+/* ---------- Search + filter button ---------- */
+.searchrow{display:flex;gap:10px;margin:-24px 2px 4px;position:relative;z-index:3}
+.searchbox{flex:1;display:flex;align-items:center;gap:9px;background:#fff;border-radius:18px;padding:0 15px;box-shadow:var(--shadow)}
+.searchbox svg{width:19px;height:19px;color:var(--green2);flex:0 0 auto}
+.search{flex:1;min-width:0;border:0;background:none;font-size:16px;padding:16px 0;outline:none;color:var(--ink)}
+.search::placeholder{color:#9aa39d}
+.filterbtn{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;
+ border-radius:18px;padding:0 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);position:relative}
+.filterbtn svg{width:19px;height:19px}
+.fcount{background:var(--gold);color:#2c1f05;min-width:21px;height:21px;border-radius:999px;font-size:12.5px;font-weight:800;
+ display:none;align-items:center;justify-content:center;padding:0 6px}
+.fcount.show{display:inline-flex}
+.activebar{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 2px 0;font-size:13px;color:var(--mut)}
+.activebar.show{display:flex}
+.atag{background:#fff;border:1px solid var(--line);color:var(--green);border-radius:999px;padding:6px 12px;font-weight:700;
+ display:inline-flex;gap:7px;align-items:center;cursor:pointer}
+.atag i{font-style:normal;color:var(--gold);font-weight:800}
+.clearall{background:none;border:0;color:var(--green2);font-weight:800;font-size:13px;cursor:pointer;padding:6px 2px}
+
+/* ---------- Offer cards ---------- */
+main{padding-top:8px}
+.card{background:var(--card);border-radius:26px;overflow:hidden;margin:16px 0;box-shadow:var(--shadow2);border:1px solid rgba(231,225,210,.7)}
+.hero{display:block;width:100%;aspect-ratio:16/8.5;object-fit:cover;background:var(--sand)}
+.tile{aspect-ratio:16/7.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;
+ padding:22px;text-align:center;position:relative;overflow:hidden}
+.tile::after{content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:150px;height:150px;border-radius:50%;
+ border:1.5px solid rgba(227,201,143,.5);box-shadow:0 0 0 20px rgba(227,201,143,.08)}
+.tile img{width:66px;height:66px;border-radius:18px;background:#fff;padding:9px;object-fit:contain;box-shadow:0 8px 22px rgba(0,0,0,.22);position:relative;z-index:1}
+.tile span{font-size:23px;font-weight:800;letter-spacing:.2px;position:relative;z-index:1}
+.body{padding:17px 19px 19px}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
+.meta img.plogo{width:25px;height:25px;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.meta b{color:var(--green);font-size:13.5px}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--sand);border-radius:999px;padding:4px 10px;font-weight:700;color:var(--green)}
+.badge img{width:15px;height:15px;border-radius:3px}
+h2{font-size:20.5px;line-height:1.32;margin:11px 0 6px;letter-spacing:-.2px}
+.sum{color:#3d4a43;line-height:1.6;font-size:15px}
+ul.det{margin:11px 0 2px;padding-inline-start:19px;color:#3d4a43;line-height:1.65;font-size:14.5px}
+ul.det li::marker{color:var(--gold)}
+.view{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:var(--green2);color:#fff;text-decoration:none;
+ font-weight:700;border-radius:999px;padding:11px 20px;font-size:14.5px;box-shadow:0 6px 16px rgba(0,87,63,.28)}
+.view:active{background:var(--green)}
+.monthhead{font-size:18px;font-weight:800;margin:26px 4px 2px;color:var(--green);display:flex;align-items:baseline;gap:8px}
+.monthhead::after{content:"";flex:1;height:1px;background:var(--line)}
+.monthhead span{color:var(--gold);font-weight:700;font-size:13.5px}
+
+/* ---------- Program / newsletter rows ---------- */
+.prow{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:15px 16px;margin:11px 0;
+ box-shadow:var(--shadow2);border:1px solid rgba(231,225,210,.7);cursor:pointer}
+.prow img{width:48px;height:48px;border-radius:13px;object-fit:contain;background:#fff;border:1px solid var(--line);flex:0 0 auto}
+.prow .tx{min-width:0}.prow b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.prow span{display:block;color:var(--mut);font-size:13px;margin-top:3px;line-height:1.45}
+.prow .n{margin-inline-start:auto;background:var(--sand);color:var(--green);font-weight:800;border-radius:999px;
+ padding:6px 12px;font-size:13px;flex:0 0 auto}
+.prow .chev{margin-inline-start:auto;color:var(--gold);font-size:20px;font-weight:700;flex:0 0 auto}
+[dir=rtl] .prow .chev{transform:scaleX(-1)}
+.empty{background:#fff;border-radius:22px;padding:40px 22px;text-align:center;color:var(--mut);margin:18px 0;
+ border:1px dashed var(--line);line-height:1.6}
+.newshead{display:flex;align-items:center;gap:10px;margin:16px 4px 6px}
+.newshead b{font-size:20px;color:var(--green)}
+.newshead button{margin-inline-start:auto;background:var(--sand);border:0;color:var(--green);font-weight:700;
+ font-size:13.5px;cursor:pointer;border-radius:999px;padding:8px 14px}
+
+/* ---------- Bottom tab bar ---------- */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);
+ border-top:1px solid var(--line);display:flex;justify-content:space-around;
+ padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:9}
+nav button{background:none;border:0;font-size:12.5px;font-weight:700;color:#98a29b;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 20px;border-radius:14px}
+nav button.on{color:var(--green2)}
+nav button.on svg{color:var(--green2)}
+nav svg{width:24px;height:24px}
+
+/* ---------- Filter bottom sheet ---------- */
+.sheetwrap{position:fixed;inset:0;z-index:30;display:none}
+.sheetwrap.open{display:block}
+.scrim{position:absolute;inset:0;background:rgba(0,32,23,.48);backdrop-filter:blur(2px)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;display:flex;flex-direction:column;
+ background:var(--sand2);border-radius:28px 28px 0 0;box-shadow:0 -14px 44px rgba(0,32,23,.3);
+ animation:up .28s cubic-bezier(.32,.9,.35,1)}
+@keyframes up{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+.grab{width:44px;height:5px;border-radius:99px;background:#d8d0ba;margin:11px auto 2px;flex:0 0 auto}
+.sheethead{display:flex;align-items:center;padding:10px 20px 4px}
+.sheethead b{font-size:20px;color:var(--green)}
+.sheethead button{margin-inline-start:auto;background:#fff;border:1px solid var(--line);width:36px;height:36px;
+ border-radius:50%;font-size:16px;color:var(--green);cursor:pointer;font-weight:700}
+.sheetbody{overflow-y:auto;padding:6px 20px 14px;-webkit-overflow-scrolling:touch}
+.fsec{margin-top:18px}
+.fsec h3{font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin:0 2px 10px;font-weight:800}
+[dir=rtl] .fsec h3{letter-spacing:0;font-size:14.5px}
+.fopts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fopts.months{grid-template-columns:repeat(3,1fr)}
+.fopt{display:flex;align-items:center;justify-content:space-between;gap:7px;background:#fff;border:1.5px solid var(--line);
+ border-radius:16px;padding:14px 14px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;min-height:54px;text-align:start}
+.fopt .lab{display:flex;align-items:center;gap:8px;min-width:0}
+.fopt img{width:19px;height:19px;border-radius:4px;flex:0 0 auto}
+.fopt .c{font-size:12.5px;color:var(--mut);background:var(--sand2);border-radius:999px;padding:3px 9px;font-weight:800;flex:0 0 auto}
+.fopt.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 7px 18px rgba(0,59,43,.3)}
+.fopt.on .c{background:rgba(198,161,91,.9);color:#2c1f05}
+.sheetfoot{flex:0 0 auto;display:flex;gap:11px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));
+ background:#fff;border-top:1px solid var(--line)}
+.btn-clear{flex:0 0 auto;background:var(--sand);color:var(--green);border:0;border-radius:16px;
+ padding:16px 22px;font-size:15.5px;font-weight:800;cursor:pointer}
+.btn-apply{flex:1;background:var(--green2);color:#fff;border:0;border-radius:16px;padding:16px;
+ font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,87,63,.3)}
+@media(min-width:700px){.sheet{left:50%;right:auto;transform:translateX(-50%);width:min(640px,100vw)}@keyframes up{from{transform:translate(-50%,46px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}}
+
+/* ---------- Reader / name gate ---------- */
+.reader{position:fixed;inset:0;background:#fff;z-index:40;overflow:auto}
+.reader .bar{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+ padding:calc(13px + env(safe-area-inset-top)) 16px 13px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.reader .bar .sub{color:var(--mut)}
+.reader iframe{width:100%;height:calc(100% - 74px);border:0}
+.back{background:var(--green);color:#fff;border:0;border-radius:999px;padding:9px 17px;font-weight:700;cursor:pointer;flex:0 0 auto}
+.namegate{position:fixed;inset:0;z-index:50;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;
+ background:linear-gradient(165deg,#002e21,var(--green) 55%,var(--green2));overflow:hidden}
+.namegate::after{content:"";position:absolute;inset-inline-end:-90px;top:-90px;width:280px;height:280px;border-radius:50%;
+ border:1.5px solid rgba(198,161,91,.45);box-shadow:0 0 0 34px rgba(198,161,91,.07),0 0 0 76px rgba(198,161,91,.05)}
+.namegate .box{width:100%;max-width:360px;text-align:center;position:relative;z-index:1}
+.namegate img{width:88px;height:88px;border-radius:24px;background:#fff;object-fit:contain;padding:11px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
+.namegate h2{font-size:27px;margin:24px 0 6px;color:#fff}
+.namegate p{color:rgba(255,255,255,.75);font-size:14.5px;margin:0 0 20px;line-height:1.55}
+.namegate input{width:100%;padding:17px;border:1.5px solid rgba(227,201,143,.5);border-radius:17px;
+ background:rgba(255,255,255,.1);color:#fff;font-size:17px;text-align:center;outline:none}
+.namegate input::placeholder{color:rgba(255,255,255,.5)}
+.namegate .go{width:100%;margin-top:14px;background:var(--gold);color:#2c1f05;border:0;border-radius:17px;
+ padding:17px;font-size:17px;font-weight:800;cursor:pointer}
+.namegate .skip{margin-top:16px;background:none;border:0;color:rgba(255,255,255,.75);font-size:15px;cursor:pointer}
+.namegate .lang{position:absolute;top:calc(16px + env(safe-area-inset-top));inset-inline-end:16px;z-index:2}
 [dir=rtl] .sum,[dir=rtl] h2{text-align:right}
-.namegate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
-.namegate .box{width:100%;max-width:360px;text-align:center}
-.namegate img{width:84px;height:84px;border-radius:22px;background:#fff;object-fit:contain;padding:10px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
-.namegate h2{font-size:26px;margin:22px 0 18px}
-.namegate input{width:100%;padding:16px;border:0;border-radius:16px;background:#fff;font-size:17px;text-align:center;outline:none;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.namegate .go{width:100%;margin-top:14px;background:var(--green);color:#fff;border:0;border-radius:16px;padding:16px;font-size:17px;font-weight:700;cursor:pointer}
-.namegate .skip{margin-top:16px;background:none;border:0;color:var(--mut);font-size:15px;cursor:pointer}
-.namegate .lang{position:absolute;top:18px;inset-inline-end:18px}
-.newshead{display:flex;align-items:center;gap:10px;margin:6px 2px 4px}.newshead b{font-size:19px}
-.newshead button{margin-inline-start:auto;background:none;border:0;color:var(--green);font-weight:700;font-size:14px;cursor:pointer}
-.datebar{display:flex;gap:8px;align-items:center;margin:2px 0 4px}.datebar .lbl{font-size:13px;font-weight:700;color:var(--mut);flex:0 0 auto}
-.monthhead{font-size:17px;font-weight:800;margin:20px 2px 2px}.monthhead span{color:var(--mut);font-weight:600;font-size:13.5px}
 </style></head><body>
 <div class="wrap">
-<header><img class="logo" src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="Saudia AlFursan">
-<div><b>Saudia · AlFursan</b><div class="sub" id="brandsub"></div></div>
-<button class="lang" id="langbtn">العربية</button></header>
-<h1 id="title"></h1><div class="sub" id="subtitle"></div>
-<div class="stats" id="stats"></div>
-<input class="search" id="q" type="search">
-<div class="chips" id="filters"></div>
-<div class="chips" id="platforms"></div>
-<div class="datebar"><span class="lbl" id="datelbl"></span><div class="chips" id="years" style="margin:0;padding-bottom:2px"></div></div>
-<div class="chips" id="months"></div>
+<header class="herohead">
+ <div class="toprow">
+  <img class="logo" src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="Saudia AlFursan">
+  <div class="brand"><b>All Loyalty Offers</b><span id="brandsub"></span></div>
+  <button class="lang" id="langbtn">العربية</button>
+ </div>
+ <h1 id="title"></h1>
+ <div class="sub" id="subtitle"></div>
+ <div class="updated" id="updated"></div>
+</header>
+<div class="searchrow">
+ <div class="searchbox">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+  <input class="search" id="q" type="search">
+ </div>
+ <button class="filterbtn" id="openfilters" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
+  <span id="filterlbl"></span><span class="fcount" id="fcount"></span>
+ </button>
+</div>
+<div class="activebar" id="activebar"></div>
 <main id="main"></main>
 </div>
 <nav id="tabs"></nav>
+<div class="sheetwrap" id="sheetwrap" role="dialog" aria-modal="true">
+ <div class="scrim" id="scrim"></div>
+ <div class="sheet">
+  <div class="grab"></div>
+  <div class="sheethead"><b id="sheettitle"></b><button id="sheetclose" aria-label="Close">✕</button></div>
+  <div class="sheetbody" id="sheetbody"></div>
+  <div class="sheetfoot">
+   <button class="btn-clear" id="sheetclear"></button>
+   <button class="btn-apply" id="sheetapply"></button>
+  </div>
+ </div>
+</div>
 <div id="reader"></div>
 <div id="namegate"></div>
 <script>
@@ -73,15 +211,30 @@ facebook:['Facebook','https://www.google.com/s2/favicons?domain=facebook.com&sz=
 tiktok:['TikTok','https://www.google.com/s2/favicons?domain=tiktok.com&sz=64'],
 linkedin:['LinkedIn','https://www.google.com/s2/favicons?domain=linkedin.com&sz=64'],
 youtube:['YouTube','https://www.google.com/s2/favicons?domain=youtube.com&sz=64']};
-const T={en:{brand:'Loyalty offers, live',title:'Loyalty',sub:'Current loyalty offers — Saudi & global, from official pages and social accounts',
-search:'Search a program or partner… e.g. AlFursan or الفرسان',today:'Today',programs:'Programs',news:'Newsletters',
-all:'All',airline:'Airlines',non:'Non-airline',saudi:'Saudi',global:'Global',view:'View on site ↗',ends:'Ends',offers:'offers',
-none:'No offers here yet — checking daily.',nonews:'No newsletters yet.',updated:'Updated',new24:'new in 24h',ending:'ending in 7 days',tracked:'programs tracked',back:'← Back',entername:'Enter your name',cont:'Continue',skip:'Skip',yournews:n=>n+"'s newsletters",newsletters:'Newsletters',change:'Change name',addname:'Enter your name',period:'Period',allmonths:'All months',months:['January','February','March','April','May','June','July','August','September','October','November','December'],monthsShort:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],noneperiod:'Nothing in this period yet.',published:'Published'},
-ar:{brand:'عروض الولاء، مباشرة',title:'الولاء',sub:'عروض الولاء الحالية — السعودية والعالم، من الصفحات والحسابات الرسمية',
-search:'ابحث عن برنامج أو شريك… مثال الفرسان أو AlFursan',today:'اليوم',programs:'البرامج',news:'النشرات',
-all:'الكل',airline:'طيران',non:'غير طيران',saudi:'السعودية',global:'عالمي',view:'شوفه بالموقع ↗',ends:'ينتهي',offers:'عرض',
-none:'ما فيه عروض هنا للحين — نتحقق كل يوم.',nonews:'ما فيه نشرات للحين.',updated:'آخر تحديث',new24:'جديد بآخر ٢٤ ساعة',ending:'ينتهي خلال ٧ أيام',tracked:'برنامج نتتبعه',back:'رجوع ←',entername:'اكتب اسمك',cont:'متابعة',skip:'تخطي',yournews:n=>'نشرات '+n,newsletters:'النشرات',change:'غيّر الاسم',addname:'اكتب اسمك',period:'الفترة',allmonths:'كل الشهور',months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],monthsShort:['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'],noneperiod:'ما فيه شيء بهالفترة للحين.',published:'نُشر'}};
+const T={en:{brand:'All Loyalty Offers',title:'All Loyalty Offers',sub:'Current offers from Saudi & global loyalty programs — official pages and social accounts.',
+search:'Search a program or partner…',today:'Today',programs:'Programs',news:'Newsletters',
+all:'All',airline:'Airlines',non:'Non-airline',saudi:'Saudi',global:'Global',view:'View offer ↗',ends:'Ends',offers:'offers',
+none:'No offers here yet — checking daily.',nonews:'No newsletters yet.',updated:'Updated',back:'← Back',
+entername:'Enter your name',namesub:'So your newsletters feel like yours.',cont:'Continue',skip:'Skip',
+yournews:n=>n+"'s newsletters",newsletters:'Newsletters',change:'Change name',addname:'Enter your name',
+period:'Period',year:'Year',month:'Month',allmonths:'All months',
+months:['January','February','March','April','May','June','July','August','September','October','November','December'],
+monthsShort:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+noneperiod:'Nothing in this period yet.',published:'Published',
+filters:'Filters',sector:'Sector',platform:'Platform',apply:'Show results',clear:'Clear all',clearone:'Clear'},
+ar:{brand:'كل عروض الولاء',title:'كل عروض الولاء',sub:'العروض الحالية من برامج الولاء السعودية والعالمية — من الصفحات والحسابات الرسمية.',
+search:'ابحث عن برنامج أو شريك…',today:'اليوم',programs:'البرامج',news:'النشرات',
+all:'الكل',airline:'طيران',non:'غير طيران',saudi:'السعودية',global:'عالمي',view:'شوف العرض ↗',ends:'ينتهي',offers:'عرض',
+none:'ما فيه عروض هنا للحين — نتحقق كل يوم.',nonews:'ما فيه نشرات للحين.',updated:'آخر تحديث',back:'رجوع ←',
+entername:'اكتب اسمك',namesub:'عشان تصير النشرات باسمك.',cont:'متابعة',skip:'تخطي',
+yournews:n=>'نشرات '+n,newsletters:'النشرات',change:'غيّر الاسم',addname:'اكتب اسمك',
+period:'الفترة',year:'السنة',month:'الشهر',allmonths:'كل الشهور',
+months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
+monthsShort:['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'],
+noneperiod:'ما فيه شيء بهالفترة للحين.',published:'نُشر',
+filters:'الفلاتر',sector:'القطاع',platform:'المنصة',apply:'عرض النتائج',clear:'مسح الكل',clearone:'مسح'}};
 let lang='en',tab='today',filter='all',plat='all',DATA=null,NEWS=[],selYear='all',selMonth='all';
+let draft=null; /* {filter,plat,selYear,selMonth} while the sheet is open */
 let myName=localStorage.getItem('loyaltyName')||'';
 const personalize=v=>myName?String(v??'').replace(/\bMooath\b/g,myName):String(v??'');
 const personalizeHtml=v=>myName?String(v??'').replace(/\bMooath\b/g,esc(myName)):String(v??'');
@@ -101,53 +254,87 @@ function matches(o,q){if(!q)return true;const p=prog(o.programSlug)||{};
  return norm(q).split(/\s+/).every(w=>hay.includes(w))}
 function platBadge(p){const x=PLAT[p]||PLAT.website;const ic=x[1].startsWith('http')?`<img src="${x[1]}" alt="">`:x[1];
  return `<span class="badge">${ic}${x[0]}</span>`}
-function card(o){const t=T[lang],p=prog(o.programSlug)||{};
+function card(o){const t=T[lang];
  const title=lang==='ar'?o.title:(o.titleEn||o.title),sum=lang==='ar'?o.summary:(o.summaryEn||o.summary);
  const det=(lang==='ar'?o.detailsAr:o.detailsEn)||[];
- const hero=o.image?`<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener"><img class="hero" src="${esc(o.image)}" alt=""></a>`
-  :`<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener" style="text-decoration:none"><div class="tile" style="background:${esc(o.programColor||'#046a38')}">${o.logo?`<img src="${o.logo}" alt="">`:''}<span>${esc(lang==='ar'?o.programNameAr:o.programName)}</span></div></a>`;
+ const col=esc(o.programColor||'#00573f');
+ const hero=o.image?`<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener"><img class="hero" src="${esc(o.image)}" alt="" loading="lazy"></a>`
+  :`<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener" style="text-decoration:none"><div class="tile" style="background:linear-gradient(150deg,#002e21,${col} 78%)">${o.logo?`<img src="${o.logo}" alt="">`:''}<span>${esc(lang==='ar'?o.programNameAr:o.programName)}</span></div></a>`;
  return `<article class="card">${hero}<div class="body"><div class="meta">${o.logo?`<img class="plogo" src="${o.logo}" alt="">`:''}
  <b>${esc(lang==='ar'?o.programNameAr:o.programName)}</b>${platBadge(o.platform)}
  ${offerDate(o)?`<span>${t.published} ${esc(offerDate(o).slice(0,10))}</span>`:''}${o.endsAt?`<span>${t.ends} ${esc(o.endsAt)}</span>`:''}</div>
  <h2>${esc(title)}</h2><div class="sum">${esc(sum)}</div>
  ${det.length?`<ul class="det">${det.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
  <a class="view" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">${t.view}</a></div></article>`}
+
+/* ---------- Filters: one button + bottom sheet ---------- */
+const activeCount=()=>(filter!=='all')+(plat!=='all')+(selYear!=='all')+(selMonth!=='all');
+function sectorOpts(){const t=T[lang];
+ return [['all',t.all],['airline',t.airline],['non_airline',t.non],['saudi',t.saudi],['global',t.global]]}
+function sectorCount(k){if(k==='all')return DATA.offers.length;
+ return DATA.offers.filter(o=>{const p=prog(o.programSlug)||{};return p.type===k||p.scope===k}).length}
+function platCount(k){if(k==='all')return DATA.offers.length;
+ return DATA.offers.filter(o=>o.platform===k||(k==='x'&&o.platform==='twitter')).length}
+function periodDates(){return (tab==='news'?NEWS.map(n=>n.receivedAt):DATA.offers.map(offerDate)).filter(Boolean)}
+function optBtn(group,k,label,count,icon){
+ const on=draft[group]===k;
+ return `<button class="fopt ${on?'on':''}" data-g="${group}" data-k="${k}" aria-pressed="${on}">
+  <span class="lab">${icon||''}${esc(label)}</span><span class="c">${count}</span></button>`}
+function renderSheet(){const t=T[lang];if(!draft)return;
+ $('sheettitle').textContent=t.filters;$('sheetclear').textContent=t.clear;$('sheetapply').textContent=t.apply;
+ const dates=periodDates();
+ const years=[...new Set(['2025','2026',...dates.map(d=>d.slice(0,4))])].sort();
+ const md=dates.filter(d=>draft.selYear==='all'||d.startsWith(draft.selYear));
+ $('sheetbody').innerHTML=
+  `<section class="fsec"><h3>${t.sector}</h3><div class="fopts">${
+    sectorOpts().map(([k,v])=>optBtn('filter',k,v,sectorCount(k))).join('')}</div></section>`
+ +`<section class="fsec"><h3>${t.platform}</h3><div class="fopts">${
+    ['all','website','instagram','x','facebook','tiktok','linkedin','youtube'].map(k=>{
+     const x=k==='all'?[t.all,'']:PLAT[k];
+     const ic=x[1]&&x[1].startsWith('http')?`<img src="${x[1]}" alt="">`:(x[1]?`<span>${x[1]}</span>`:'');
+     return optBtn('plat',k,x[0],platCount(k),ic)}).join('')}</div></section>`
+ +`<section class="fsec"><h3>${t.period} · ${t.year}</h3><div class="fopts">${
+    optBtn('selYear','all',t.all,dates.length)
+    +years.map(y=>optBtn('selYear',y,y,dates.filter(d=>d.startsWith(y)).length)).join('')}</div></section>`
+ +`<section class="fsec"><h3>${t.period} · ${t.month}</h3><div class="fopts months">${
+    optBtn('selMonth','all',t.allmonths,md.length)
+    +t.monthsShort.map((m,i)=>{const mm=String(i+1).padStart(2,'0');
+      return optBtn('selMonth',mm,m,md.filter(d=>d.slice(5,7)===mm).length)}).join('')}</div></section>`;
+ document.querySelectorAll('.fopt').forEach(e=>e.onclick=()=>{draft[e.dataset.g]=e.dataset.k;renderSheet()})}
+function openSheet(){draft={filter,plat,selYear,selMonth};renderSheet();
+ $('sheetwrap').classList.add('open');document.body.style.overflow='hidden'}
+function closeSheet(){draft=null;$('sheetwrap').classList.remove('open');document.body.style.overflow=''}
+function renderActiveBar(){const t=T[lang],tags=[];
+ if(filter!=='all')tags.push(['filter',(sectorOpts().find(([k])=>k===filter)||[])[1]]);
+ if(plat!=='all')tags.push(['plat',(PLAT[plat]||[])[0]]);
+ if(selYear!=='all')tags.push(['selYear',selYear]);
+ if(selMonth!=='all')tags.push(['selMonth',t.months[+selMonth-1]]);
+ const bar=$('activebar');bar.className='activebar'+(tags.length?' show':'');
+ bar.innerHTML=tags.map(([g,v])=>`<button class="atag" data-clear="${g}">${esc(v)} <i>✕</i></button>`).join('')
+  +(tags.length?`<button class="clearall" id="clearall">${t.clear}</button>`:'');
+ bar.querySelectorAll('[data-clear]').forEach(e=>e.onclick=()=>{
+  if(e.dataset.clear==='filter')filter='all';if(e.dataset.clear==='plat')plat='all';
+  if(e.dataset.clear==='selYear')selYear='all';if(e.dataset.clear==='selMonth')selMonth='all';render()});
+ const ca=$('clearall');if(ca)ca.onclick=()=>{filter=plat=selYear=selMonth='all';render()};
+ const fc=$('fcount'),n=activeCount();fc.textContent=n;fc.className='fcount'+(n?' show':'')}
+
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  $('langbtn').textContent=lang==='en'?'العربية':'English';$('brandsub').textContent=t.brand;$('title').textContent=t.title;
- $('subtitle').textContent=t.sub;$('q').placeholder=t.search;
- const b=DATA.briefing;$('stats').innerHTML=`<span><b>${DATA.offers.length}</b> ${t.offers}</span><span><b>${b.newLast24h??''}</b> ${t.new24}</span><span><b>${b.expiringSoon??''}</b> ${t.ending}</span><span><b>${b.totalPrograms}</b> ${t.tracked}</span><span>${t.updated} ${esc((DATA.generatedAt||'').slice(0,16).replace('T',' '))} UTC</span>`;
- const F=[['all',t.all],['airline',t.airline],['non_airline',t.non],['saudi',t.saudi],['global',t.global]];
- $('filters').innerHTML=F.map(([k,v])=>`<button class="chip ${filter===k?'on':''}" data-f="${k}">${v}</button>`).join('');
- const counts={};DATA.offers.forEach(o=>counts[o.platform]=(counts[o.platform]||0)+1);
- $('platforms').innerHTML=['all','website','instagram','x','facebook','tiktok','linkedin','youtube'].map(k=>{
-  const x=k==='all'?[t.all,'']:PLAT[k];const ic=x[1]&&x[1].startsWith('http')?`<img src="${x[1]}" alt="">`:(x[1]||'');
-  const c=k==='all'?DATA.offers.length:(counts[k]||counts[k==='x'?'twitter':k]||0);
-  return `<button class="chip ${plat===k?'on':''}" data-p="${k}">${ic}${x[0]} · ${c}</button>`}).join('');
- document.querySelectorAll('[data-f]').forEach(e=>e.onclick=()=>{filter=e.dataset.f;render()});
- document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{plat=e.dataset.p;render()});
- $('datelbl').textContent=t.period;
- const dates=(tab==='news'?NEWS.map(n=>n.receivedAt):DATA.offers.map(offerDate)).filter(Boolean);
- const years=[...new Set(['2025','2026',...dates.map(d=>d.slice(0,4))])].sort();
- $('years').innerHTML=[['all',t.all],...years.map(y=>[y,y+' · '+dates.filter(d=>d.startsWith(y)).length])]
-  .map(([k,v])=>`<button class="chip ${selYear===k?'on':''}" data-y="${k}">${v}</button>`).join('');
- const md=dates.filter(d=>selYear==='all'||d.startsWith(selYear));
- $('months').innerHTML=[['all',t.allmonths],...t.monthsShort.map((m,i)=>{const mm=String(i+1).padStart(2,'0');
-   return [mm,m+' · '+md.filter(d=>d.slice(5,7)===mm).length]})]
-  .map(([k,v])=>`<button class="chip ${selMonth===k?'on':''}" data-m="${k}">${v}</button>`).join('');
- document.querySelectorAll('[data-y]').forEach(e=>e.onclick=()=>{selYear=e.dataset.y;render()});
- document.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{selMonth=e.dataset.m;render()});
+ $('subtitle').textContent=t.sub;$('q').placeholder=t.search;$('filterlbl').textContent=t.filters;
+ $('updated').textContent=DATA?`${t.updated} ${esc((DATA.generatedAt||'').slice(0,16).replace('T',' '))} UTC`:'';
+ renderActiveBar();
  const q=$('q').value;let html='';
  if(tab==='programs'){const list=DATA.programs.filter(p=>{
    const hay=norm([p.name,p.nameAr,(p.aliases||[]).join(' ')].join(' '));
    return (!q||norm(q).split(/\s+/).every(w=>hay.includes(w)))&&(filter==='all'||p.type===filter||p.scope===filter)});
   html=list.map(p=>`<div class="prow" data-prog="${esc(p.name)}">${p.logo?`<img src="${p.logo}" alt="">`:''}
-   <div><b>${esc(lang==='ar'?p.nameAr:p.name)}</b><span>${esc(lang==='ar'?p.name:p.nameAr)} · ${p.scope==='saudi'?t.saudi:t.global}</span></div>
+   <div class="tx"><b>${esc(lang==='ar'?p.nameAr:p.name)}</b><span>${esc(lang==='ar'?p.name:p.nameAr)} · ${p.scope==='saudi'?t.saudi:t.global}</span></div>
    <span class="n">${p.offerCount} ${t.offers}</span></div>`).join('')||`<div class="empty">${t.none}</div>`;
  }else if(tab==='news'){const list=NEWS.filter(n=>inPeriod(n.receivedAt)&&(!q||norm([n.subject,n.sender,n.preview].join(' ')).includes(norm(q)))).sort((a,b)=>(b.receivedAt||'').localeCompare(a.receivedAt||''));
   html=`<div class="newshead"><b>${esc(myName?t.yournews(myName):t.newsletters)}</b><button id="changename">${myName?t.change:t.addname}</button></div>`
    +groupByMonth(list,n=>n.receivedAt,n=>`<div class="prow" data-news="${n.id}">${n.logo?`<img src="${n.logo}" alt="">`:''}
-   <div><b>${esc(personalize(n.subject))}</b><span>${esc(n.sender)} · ${esc((n.receivedAt||'').slice(0,10))}</span>
-   <span>${esc(personalize(n.preview||'').slice(0,110))}</span></div></div>`)+(list.length?'':`<div class="empty">${(selYear!=='all'||selMonth!=='all')?t.noneperiod:t.nonews}</div>`);
+   <div class="tx"><b>${esc(personalize(n.subject))}</b><span>${esc(n.sender)} · ${esc((n.receivedAt||'').slice(0,10))}</span>
+   <span>${esc(personalize(n.preview||'').slice(0,110))}</span></div><span class="chev">›</span></div>`)+(list.length?'':`<div class="empty">${(selYear!=='all'||selMonth!=='all')?t.noneperiod:t.nonews}</div>`);
  }else{let list=DATA.offers.filter(o=>matches(o,q)&&inPeriod(offerDate(o)));
   if(filter!=='all')list=list.filter(o=>{const p=prog(o.programSlug)||{};return p.type===filter||p.scope===filter});
   if(plat!=='all')list=list.filter(o=>o.platform===plat||(plat==='x'&&o.platform==='twitter'));
@@ -172,17 +359,23 @@ function openNews(id){const n=NEWS.find(x=>x.id===id);if(!n)return;const t=T[lan
 function showNameGate(editing){const t=T[lang];
  $('namegate').innerHTML=`<div class="namegate"><button class="lang" id="gatelang">${lang==='en'?'العربية':'English'}</button>
  <div class="box"><img src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="AlFursan">
- <h2>${t.entername}</h2><input id="nameinput" type="text" autocomplete="name" value="${esc(myName)}">
+ <h2>${t.entername}</h2><p>${t.namesub}</p><input id="nameinput" type="text" autocomplete="name" value="${esc(myName)}" placeholder="${t.entername}">
  <button class="go" id="namego">${t.cont}</button><br><button class="skip" id="nameskip">${t.skip}</button></div></div>`;
  const inp=$('nameinput');inp.focus();
  const save=()=>{const v=inp.value.trim();if(v){myName=v;localStorage.setItem('loyaltyName',v);localStorage.removeItem('loyaltyNameSkipped')}
   $('namegate').innerHTML='';if(DATA)render()};
  $('namego').onclick=save;inp.onkeydown=e=>{if(e.key==='Enter')save()};
  $('nameskip').onclick=()=>{if(!editing)localStorage.setItem('loyaltyNameSkipped','1');$('namegate').innerHTML='';if(DATA)render()};
- $('gatelang').onclick=()=>{lang=lang==='en'?'ar':'en';showNameGate(editing);if(DATA)render()}}
+ $('gatelang').onclick=()=>{lang=lang==='en'?'ar':'en';document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';showNameGate(editing);if(DATA)render()}}
 if(!myName&&!localStorage.getItem('loyaltyNameSkipped'))showNameGate(false);
 $('langbtn').onclick=()=>{lang=lang==='en'?'ar':'en';render()};
 $('q').addEventListener('input',render);
+$('openfilters').onclick=()=>{if(DATA)openSheet()};
+$('scrim').onclick=closeSheet;$('sheetclose').onclick=closeSheet;
+$('sheetclear').onclick=()=>{draft={filter:'all',plat:'all',selYear:'all',selMonth:'all'};renderSheet()};
+$('sheetapply').onclick=()=>{if(draft){filter=draft.filter;plat=draft.plat;selYear=draft.selYear;selMonth=draft.selMonth}
+ closeSheet();render();scrollTo({top:0,behavior:'smooth'})};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&draft)closeSheet()});
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('newsletters.json').then(r=>r.json()).catch(()=>({newsletters:[]}))])
  .then(([d,n])=>{DATA=d;NEWS=n.newsletters||[];render()});
 </script></body></html>

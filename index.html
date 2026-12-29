@@ -4,178 +4,186 @@
 <title>All Loyalty Offers</title>
 <style>
 :root{
- --green:#003b2b; --green2:#00573f; --green3:#046a38;
- --gold:#c6a15b; --gold2:#e3c98f; --sand:#efe9db; --sand2:#f7f3ea;
- --ink:#12211b; --mut:#6f7a73; --card:#fff; --line:#e7e1d2;
- --shadow:0 10px 30px rgba(0,59,43,.10); --shadow2:0 4px 16px rgba(0,59,43,.08);
+ --green:#006C35; --green-cta:#0A7A3E; --bg:#FFFFFF; --sand:#F7F3EA; --mint:#EEF6F1;
+ --ink:#10231B; --grey:#5A6B62; --line:#E3E8E4; --field:#F2F2F2;
+ --radius-card:14px; --radius-btn:6px; --pad-x:20px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--sand2);color:var(--ink)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
 button{font-family:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:0 16px 118px}
+.wrap{max-width:820px;margin:0 auto;padding:0 0 118px}
 
-/* ---------- Hero header : Saudia identity ---------- */
-.herohead{margin:0 -16px;padding:calc(18px + env(safe-area-inset-top)) 20px 26px;color:#fff;position:relative;overflow:hidden;
- background:linear-gradient(160deg,#002e21 0%,var(--green) 45%,var(--green2) 100%);
- border-radius:0 0 34px 34px}
-.herohead::after{content:"";position:absolute;inset-inline-end:-70px;top:-70px;width:230px;height:230px;border-radius:50%;
- border:1.5px solid rgba(198,161,91,.45);box-shadow:0 0 0 26px rgba(198,161,91,.07),0 0 0 58px rgba(198,161,91,.05)}
-.herohead::before{content:"";position:absolute;inset-inline-end:26px;bottom:-96px;width:170px;height:170px;border-radius:50%;
- border:1px solid rgba(255,255,255,.14)}
-.toprow{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
-.logo{width:50px;height:50px;border-radius:15px;background:#fff;object-fit:contain;padding:6px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.brand b{font-size:17px;letter-spacing:.2px;display:block}
-.brand span{font-size:13px;color:var(--gold2)}
-.lang{margin-inline-start:auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(227,201,143,.55);
- border-radius:999px;padding:9px 17px;font-weight:700;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
-h1{font-size:31px;letter-spacing:-.4px;margin:20px 0 5px;font-weight:800;position:relative;z-index:1}
-.sub{color:rgba(255,255,255,.82);font-size:14.5px;line-height:1.5;position:relative;z-index:1;max-width:34em}
-.updated{margin-top:12px;font-size:12.5px;color:var(--gold2);position:relative;z-index:1;display:flex;align-items:center;gap:7px}
-.updated::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(198,161,91,.25)}
+/* ---------- Sticky white header, bare green emblem ---------- */
+.topbar{position:sticky;top:0;z-index:20;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad-x) 0;
+ background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+.logo{width:62px;height:auto;object-fit:contain;display:block}
+.lang{margin-inline-start:auto;background:#fff;color:var(--ink);border:1px solid #D8D8D8;border-radius:999px;
+ padding:8px 18px;font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
+.lang:active{border-color:var(--green);color:var(--green)}
 
-/* ---------- Search + filter button ---------- */
-.searchrow{display:flex;gap:10px;margin:-24px 2px 4px;position:relative;z-index:3}
-.searchbox{flex:1;display:flex;align-items:center;gap:9px;background:#fff;border-radius:18px;padding:0 15px;box-shadow:var(--shadow)}
-.searchbox svg{width:19px;height:19px;color:var(--green2);flex:0 0 auto}
-.search{flex:1;min-width:0;border:0;background:none;font-size:16px;padding:16px 0;outline:none;color:var(--ink)}
+/* ---------- Light hero (sand), one title ---------- */
+.herohead{background:var(--sand);padding:40px var(--pad-x) 34px}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.4px;margin:0 0 10px;font-weight:800;color:var(--ink)}
+.sub{color:var(--grey);font-size:15px;line-height:1.55;max-width:36em}
+.updated{margin-top:14px;font-size:13px;color:var(--grey)}
+
+/* ---------- Search + filters ---------- */
+.searchsec{background:#fff;padding:22px var(--pad-x) 6px}
+.searchrow{display:flex;gap:10px}
+.searchbox{flex:1;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:52px}
+.searchbox:focus-within{border-color:var(--green)}
+.searchbox svg{width:19px;height:19px;color:var(--green);flex:0 0 auto}
+.search{flex:1;min-width:0;border:0;background:none;font-size:16px;padding:14px 0;outline:none;color:var(--ink)}
 .search::placeholder{color:#9aa39d}
-.filterbtn{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;
- border-radius:18px;padding:0 18px;font-size:15px;font-weight:700;cursor:pointer;box-shadow:var(--shadow);position:relative}
+.filterbtn{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--green-cta);color:#fff;border:0;
+ border-radius:var(--radius-btn);padding:0 22px;min-height:52px;font-size:15px;font-weight:600;cursor:pointer}
+.filterbtn:active{background:var(--green)}
 .filterbtn svg{width:19px;height:19px}
-.fcount{background:var(--gold);color:#2c1f05;min-width:21px;height:21px;border-radius:999px;font-size:12.5px;font-weight:800;
+.fcount{background:#fff;color:var(--green);min-width:21px;height:21px;border-radius:999px;font-size:12.5px;font-weight:800;
  display:none;align-items:center;justify-content:center;padding:0 6px}
 .fcount.show{display:inline-flex}
-.activebar{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 2px 0;font-size:13px;color:var(--mut)}
+.activebar{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px;color:var(--grey)}
 .activebar.show{display:flex}
-.atag{background:#fff;border:1px solid var(--line);color:var(--green);border-radius:999px;padding:6px 12px;font-weight:700;
+.atag{background:var(--mint);border:0;color:var(--green);border-radius:6px;padding:6px 10px;font-weight:600;font-size:12.5px;
  display:inline-flex;gap:7px;align-items:center;cursor:pointer}
-.atag i{font-style:normal;color:var(--gold);font-weight:800}
-.clearall{background:none;border:0;color:var(--green2);font-weight:800;font-size:13px;cursor:pointer;padding:6px 2px}
+.atag i{font-style:normal;font-weight:800}
+.clearall{background:none;border:0;color:var(--green);font-weight:700;font-size:13px;cursor:pointer;padding:6px 2px}
 
-/* ---------- Offer cards ---------- */
-main{padding-top:8px}
-.card{background:var(--card);border-radius:26px;overflow:hidden;margin:16px 0;box-shadow:var(--shadow2);border:1px solid rgba(231,225,210,.7)}
-.hero{display:block;width:100%;aspect-ratio:16/8.5;object-fit:cover;background:var(--sand)}
-.tile{aspect-ratio:16/7.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;
- padding:22px;text-align:center;position:relative;overflow:hidden}
-.tile::after{content:"";position:absolute;inset-inline-end:-46px;top:-46px;width:150px;height:150px;border-radius:50%;
- border:1.5px solid rgba(227,201,143,.5);box-shadow:0 0 0 20px rgba(227,201,143,.08)}
-.tile img{width:66px;height:66px;border-radius:18px;background:#fff;padding:9px;object-fit:contain;box-shadow:0 8px 22px rgba(0,0,0,.22);position:relative;z-index:1}
-.tile span{font-size:23px;font-weight:800;letter-spacing:.2px;position:relative;z-index:1}
-.body{padding:17px 19px 19px}
-.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--mut)}
-.meta img.plogo{width:25px;height:25px;border-radius:7px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+/* ---------- Sections like saudia.com ---------- */
+.sec{padding:48px var(--pad-x) 52px;background:#fff}
+.sec.alt{background:var(--sand)}
+.sec.mint{background:var(--mint)}
+.sec-title{font-size:29px;font-weight:800;line-height:1.15;margin:0 0 8px;color:var(--ink);letter-spacing:-.3px}
+.sec-sub{font-size:15px;color:var(--grey);margin:0 0 26px;line-height:1.55}
+.monthhead{font-size:20px;font-weight:800;margin:34px 0 4px;color:var(--ink)}
+.monthhead:first-of-type{margin-top:6px}
+.monthhead span{color:var(--grey);font-weight:600;font-size:14px}
+
+/* ---------- Flat offer cards ---------- */
+.card{background:#fff;border-radius:var(--radius-card);overflow:hidden;margin:16px 0;border:0;box-shadow:none}
+.sec:not(.alt):not(.mint) .card{background:var(--sand)}
+.hero{display:block;width:100%;aspect-ratio:16/8.5;object-fit:cover;background:var(--mint)}
+.tile{aspect-ratio:16/7.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+ background:var(--mint);color:var(--ink);padding:22px;text-align:center}
+.tile img{width:72px;height:72px;object-fit:contain}
+.tile span{font-size:22px;font-weight:800;letter-spacing:.1px;color:var(--green)}
+.body{padding:18px 20px 20px}
+.meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--grey)}
+.meta img.plogo{width:26px;height:26px;object-fit:contain}
 .meta b{color:var(--green);font-size:13.5px}
-.badge{display:inline-flex;align-items:center;gap:5px;background:var(--sand);border-radius:999px;padding:4px 10px;font-weight:700;color:var(--green)}
+.badge{display:inline-flex;align-items:center;gap:5px;background:var(--mint);border-radius:6px;padding:4px 8px;
+ font-weight:600;font-size:12px;color:var(--green)}
+.sec.mint .badge,.sec:not(.alt):not(.mint) .badge{background:#fff}
 .badge img{width:15px;height:15px;border-radius:3px}
-h2{font-size:20.5px;line-height:1.32;margin:11px 0 6px;letter-spacing:-.2px}
-.sum{color:#3d4a43;line-height:1.6;font-size:15px}
-ul.det{margin:11px 0 2px;padding-inline-start:19px;color:#3d4a43;line-height:1.65;font-size:14.5px}
-ul.det li::marker{color:var(--gold)}
-.view{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:var(--green2);color:#fff;text-decoration:none;
- font-weight:700;border-radius:999px;padding:11px 20px;font-size:14.5px;box-shadow:0 6px 16px rgba(0,87,63,.28)}
+h2{font-size:19px;line-height:1.32;margin:11px 0 6px;letter-spacing:-.2px;font-weight:700}
+.sum{color:#33463c;line-height:1.6;font-size:15px}
+ul.det{margin:11px 0 2px;padding-inline-start:19px;color:#33463c;line-height:1.65;font-size:14.5px}
+ul.det li::marker{color:var(--green)}
+.view{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:var(--green-cta);color:#fff;text-decoration:none;
+ font-weight:600;border-radius:var(--radius-btn);padding:0 24px;min-height:48px;font-size:15px}
 .view:active{background:var(--green)}
-.monthhead{font-size:18px;font-weight:800;margin:26px 4px 2px;color:var(--green);display:flex;align-items:baseline;gap:8px}
-.monthhead::after{content:"";flex:1;height:1px;background:var(--line)}
-.monthhead span{color:var(--gold);font-weight:700;font-size:13.5px}
 
-/* ---------- Program / newsletter rows ---------- */
-.prow{display:flex;align-items:center;gap:14px;background:#fff;border-radius:20px;padding:15px 16px;margin:11px 0;
- box-shadow:var(--shadow2);border:1px solid rgba(231,225,210,.7);cursor:pointer}
-.prow img{width:48px;height:48px;border-radius:13px;object-fit:contain;background:#fff;border:1px solid var(--line);flex:0 0 auto}
+/* ---------- Program / newsletter flat rows ---------- */
+.prow{display:flex;align-items:center;gap:14px;background:var(--sand);border-radius:var(--radius-card);
+ padding:16px 18px;margin:12px 0;cursor:pointer;border:0;box-shadow:none}
+.sec.alt .prow,.sec.mint .prow{background:#fff}
+.prow img{width:48px;height:48px;object-fit:contain;flex:0 0 auto}
 .prow .tx{min-width:0}.prow b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.prow span{display:block;color:var(--mut);font-size:13px;margin-top:3px;line-height:1.45}
-.prow .n{margin-inline-start:auto;background:var(--sand);color:var(--green);font-weight:800;border-radius:999px;
- padding:6px 12px;font-size:13px;flex:0 0 auto}
-.prow .chev{margin-inline-start:auto;color:var(--gold);font-size:20px;font-weight:700;flex:0 0 auto}
+.prow span{display:block;color:var(--grey);font-size:13.5px;margin-top:3px;line-height:1.45}
+.prow .n{margin-inline-start:auto;background:var(--mint);color:var(--green);font-weight:700;border-radius:6px;
+ padding:5px 10px;font-size:12.5px;flex:0 0 auto}
+.prow .chev{margin-inline-start:auto;flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:var(--green-cta);
+ color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;line-height:1}
 [dir=rtl] .prow .chev{transform:scaleX(-1)}
-.empty{background:#fff;border-radius:22px;padding:40px 22px;text-align:center;color:var(--mut);margin:18px 0;
- border:1px dashed var(--line);line-height:1.6}
-.newshead{display:flex;align-items:center;gap:10px;margin:16px 4px 6px}
-.newshead b{font-size:20px;color:var(--green)}
-.newshead button{margin-inline-start:auto;background:var(--sand);border:0;color:var(--green);font-weight:700;
- font-size:13.5px;cursor:pointer;border-radius:999px;padding:8px 14px}
+.empty{background:#fff;border-radius:var(--radius-card);padding:40px 22px;text-align:center;color:var(--grey);margin:18px 0;line-height:1.6}
+.sec:not(.alt):not(.mint) .empty{background:var(--sand)}
+.newshead{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.newshead button{margin-inline-start:auto;background:#fff;border:1px solid var(--line);color:var(--green);font-weight:600;
+ font-size:13.5px;cursor:pointer;border-radius:var(--radius-btn);padding:9px 16px;min-height:40px}
 
-/* ---------- Bottom tab bar ---------- */
-nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);
- border-top:1px solid var(--line);display:flex;justify-content:space-around;
- padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:9}
-nav button{background:none;border:0;font-size:12.5px;font-weight:700;color:#98a29b;cursor:pointer;
- display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 20px;border-radius:14px}
-nav button.on{color:var(--green2)}
-nav button.on svg{color:var(--green2)}
+/* ---------- Footer: centred emblem, generous white ---------- */
+footer{background:#fff;text-align:center;padding:52px var(--pad-x) 44px;border-top:1px solid var(--line)}
+footer img{width:96px;height:auto;object-fit:contain}
+footer .fname{margin-top:14px;font-weight:800;font-size:17px;color:var(--green)}
+footer .fsub{margin-top:5px;color:var(--grey);font-size:13.5px}
+
+/* ---------- Bottom tab bar: solid white ---------- */
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+ display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:9}
+nav button{background:none;border:0;font-size:12.5px;font-weight:600;color:#98a29b;cursor:pointer;
+ display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 20px;border-radius:6px}
+nav button.on{color:var(--green);font-weight:800}
 nav svg{width:24px;height:24px}
 
-/* ---------- Filter bottom sheet ---------- */
+/* ---------- Filter bottom sheet, light identity ---------- */
 .sheetwrap{position:fixed;inset:0;z-index:30;display:none}
 .sheetwrap.open{display:block}
-.scrim{position:absolute;inset:0;background:rgba(0,32,23,.48);backdrop-filter:blur(2px)}
+.scrim{position:absolute;inset:0;background:rgba(16,35,27,.45)}
 .sheet{position:absolute;left:0;right:0;bottom:0;max-height:88dvh;display:flex;flex-direction:column;
- background:var(--sand2);border-radius:28px 28px 0 0;box-shadow:0 -14px 44px rgba(0,32,23,.3);
+ background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px rgba(16,35,27,.22);
  animation:up .28s cubic-bezier(.32,.9,.35,1)}
 @keyframes up{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
-.grab{width:44px;height:5px;border-radius:99px;background:#d8d0ba;margin:11px auto 2px;flex:0 0 auto}
-.sheethead{display:flex;align-items:center;padding:10px 20px 4px}
-.sheethead b{font-size:20px;color:var(--green)}
-.sheethead button{margin-inline-start:auto;background:#fff;border:1px solid var(--line);width:36px;height:36px;
- border-radius:50%;font-size:16px;color:var(--green);cursor:pointer;font-weight:700}
-.sheetbody{overflow-y:auto;padding:6px 20px 14px;-webkit-overflow-scrolling:touch}
-.fsec{margin-top:18px}
-.fsec h3{font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin:0 2px 10px;font-weight:800}
+.grab{width:44px;height:5px;border-radius:99px;background:#D8D8D8;margin:11px auto 2px;flex:0 0 auto}
+.sheethead{display:flex;align-items:center;padding:12px 20px 4px}
+.sheethead b{font-size:21px;font-weight:800;color:var(--ink)}
+.sheethead button{margin-inline-start:auto;background:#fff;border:1px solid var(--line);width:38px;height:38px;
+ border-radius:50%;font-size:15px;color:var(--ink);cursor:pointer;font-weight:700}
+.sheetbody{overflow-y:auto;padding:4px 20px 16px;-webkit-overflow-scrolling:touch}
+.fsec{margin-top:24px}
+.fsec h3{font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--green);margin:0 0 12px;font-weight:800}
 [dir=rtl] .fsec h3{letter-spacing:0;font-size:14.5px}
 .fopts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .fopts.months{grid-template-columns:repeat(3,1fr)}
-.fopt{display:flex;align-items:center;justify-content:space-between;gap:7px;background:#fff;border:1.5px solid var(--line);
- border-radius:16px;padding:14px 14px;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;min-height:54px;text-align:start}
+.fopt{display:flex;align-items:center;justify-content:space-between;gap:7px;background:var(--sand);border:1.5px solid transparent;
+ border-radius:12px;padding:13px 14px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;min-height:54px;text-align:start}
 .fopt .lab{display:flex;align-items:center;gap:8px;min-width:0}
 .fopt img{width:19px;height:19px;border-radius:4px;flex:0 0 auto}
-.fopt .c{font-size:12.5px;color:var(--mut);background:var(--sand2);border-radius:999px;padding:3px 9px;font-weight:800;flex:0 0 auto}
-.fopt.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 7px 18px rgba(0,59,43,.3)}
-.fopt.on .c{background:rgba(198,161,91,.9);color:#2c1f05}
+.fopt .c{font-size:12.5px;color:var(--grey);background:#fff;border-radius:999px;padding:3px 9px;font-weight:700;flex:0 0 auto}
+.fopt.on{background:var(--green);border-color:var(--green);color:#fff}
+.fopt.on .c{background:rgba(255,255,255,.22);color:#fff}
 .sheetfoot{flex:0 0 auto;display:flex;gap:11px;padding:14px 20px calc(16px + env(safe-area-inset-bottom));
  background:#fff;border-top:1px solid var(--line)}
-.btn-clear{flex:0 0 auto;background:var(--sand);color:var(--green);border:0;border-radius:16px;
- padding:16px 22px;font-size:15.5px;font-weight:800;cursor:pointer}
-.btn-apply{flex:1;background:var(--green2);color:#fff;border:0;border-radius:16px;padding:16px;
- font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,87,63,.3)}
+.btn-clear{flex:0 0 auto;background:#fff;color:var(--green);border:1.5px solid var(--green);border-radius:var(--radius-btn);
+ padding:0 24px;min-height:52px;font-size:15.5px;font-weight:700;cursor:pointer}
+.btn-apply{flex:1;background:var(--green-cta);color:#fff;border:0;border-radius:var(--radius-btn);min-height:52px;
+ font-size:16px;font-weight:700;cursor:pointer}
 @media(min-width:700px){.sheet{left:50%;right:auto;transform:translateX(-50%);width:min(640px,100vw)}@keyframes up{from{transform:translate(-50%,46px);opacity:.4}to{transform:translate(-50%,0);opacity:1}}}
 
-/* ---------- Reader / name gate ---------- */
+/* ---------- Reader / name gate: light ---------- */
 .reader{position:fixed;inset:0;background:#fff;z-index:40;overflow:auto}
-.reader .bar{position:sticky;top:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
- padding:calc(13px + env(safe-area-inset-top)) 16px 13px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
-.reader .bar .sub{color:var(--mut)}
+.reader .bar{position:sticky;top:0;background:#fff;padding:calc(13px + env(safe-area-inset-top)) 16px 13px;
+ display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+.reader .bar .sub{color:var(--grey);font-size:13px}
 .reader iframe{width:100%;height:calc(100% - 74px);border:0}
-.back{background:var(--green);color:#fff;border:0;border-radius:999px;padding:9px 17px;font-weight:700;cursor:pointer;flex:0 0 auto}
-.namegate{position:fixed;inset:0;z-index:50;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;
- background:linear-gradient(165deg,#002e21,var(--green) 55%,var(--green2));overflow:hidden}
-.namegate::after{content:"";position:absolute;inset-inline-end:-90px;top:-90px;width:280px;height:280px;border-radius:50%;
- border:1.5px solid rgba(198,161,91,.45);box-shadow:0 0 0 34px rgba(198,161,91,.07),0 0 0 76px rgba(198,161,91,.05)}
-.namegate .box{width:100%;max-width:360px;text-align:center;position:relative;z-index:1}
-.namegate img{width:88px;height:88px;border-radius:24px;background:#fff;object-fit:contain;padding:11px;box-shadow:0 14px 34px rgba(0,0,0,.3)}
-.namegate h2{font-size:27px;margin:24px 0 6px;color:#fff}
-.namegate p{color:rgba(255,255,255,.75);font-size:14.5px;margin:0 0 20px;line-height:1.55}
-.namegate input{width:100%;padding:17px;border:1.5px solid rgba(227,201,143,.5);border-radius:17px;
- background:rgba(255,255,255,.1);color:#fff;font-size:17px;text-align:center;outline:none}
-.namegate input::placeholder{color:rgba(255,255,255,.5)}
-.namegate .go{width:100%;margin-top:14px;background:var(--gold);color:#2c1f05;border:0;border-radius:17px;
- padding:17px;font-size:17px;font-weight:800;cursor:pointer}
-.namegate .skip{margin-top:16px;background:none;border:0;color:rgba(255,255,255,.75);font-size:15px;cursor:pointer}
+.back{background:var(--green-cta);color:#fff;border:0;border-radius:var(--radius-btn);padding:10px 18px;min-height:44px;font-weight:600;cursor:pointer;flex:0 0 auto}
+.namegate{position:fixed;inset:0;z-index:50;color:var(--ink);display:flex;align-items:center;justify-content:center;
+ padding:24px;background:var(--sand)}
+.namegate .box{width:100%;max-width:380px;text-align:center;background:#fff;border-radius:var(--radius-card);padding:44px 28px 34px}
+.namegate img{width:104px;height:auto;object-fit:contain}
+.namegate h2{font-size:27px;margin:26px 0 6px;color:var(--ink);font-weight:800}
+.namegate p{color:var(--grey);font-size:14.5px;margin:0 0 22px;line-height:1.55}
+.namegate input{width:100%;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--field);
+ color:var(--ink);font-size:17px;text-align:center;outline:none;min-height:54px}
+.namegate input:focus{border-color:var(--green);background:#fff}
+.namegate input::placeholder{color:#9aa39d}
+.namegate .go{width:100%;margin-top:14px;background:var(--green-cta);color:#fff;border:0;border-radius:var(--radius-btn);
+ min-height:52px;font-size:16.5px;font-weight:700;cursor:pointer}
+.namegate .skip{margin-top:16px;background:none;border:0;color:var(--green);font-size:15px;font-weight:600;cursor:pointer}
 .namegate .lang{position:absolute;top:calc(16px + env(safe-area-inset-top));inset-inline-end:16px;z-index:2}
 [dir=rtl] .sum,[dir=rtl] h2{text-align:right}
 </style></head><body>
 <div class="wrap">
-<header class="herohead">
- <div class="toprow">
-  <img class="logo" src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="Saudia AlFursan">
-  <div class="brand"><b>All Loyalty Offers</b><span id="brandsub"></span></div>
+<header class="topbar">
+  <img class="logo" src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="Saudia">
   <button class="lang" id="langbtn">العربية</button>
- </div>
+</header>
+<section class="herohead">
  <h1 id="title"></h1>
  <div class="sub" id="subtitle"></div>
  <div class="updated" id="updated"></div>
-</header>
+</section>
+<section class="searchsec">
 <div class="searchrow">
  <div class="searchbox">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
@@ -187,7 +195,9 @@ nav svg{width:24px;height:24px}
  </button>
 </div>
 <div class="activebar" id="activebar"></div>
+</section>
 <main id="main"></main>
+<footer><img src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="Saudia"><div class="fname" id="footname"></div><div class="fsub" id="footsub"></div></footer>
 </div>
 <nav id="tabs"></nav>
 <div class="sheetwrap" id="sheetwrap" role="dialog" aria-modal="true">
@@ -221,7 +231,7 @@ period:'Period',year:'Year',month:'Month',allmonths:'All months',
 months:['January','February','March','April','May','June','July','August','September','October','November','December'],
 monthsShort:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
 noneperiod:'Nothing in this period yet.',published:'Published',
-filters:'Filters',sector:'Sector',platform:'Platform',apply:'Show results',clear:'Clear all',clearone:'Clear'},
+filters:'Filters',sector:'Sector',todayTitle:"Today's offers",todaySub:'The latest verified offers from official pages and social accounts.',programsSub:'Saudi & global loyalty programs, biggest first.',newsSub:'The exact newsletters, as they arrived.',platform:'Platform',apply:'Show results',clear:'Clear all',clearone:'Clear'},
 ar:{brand:'كل عروض الولاء',title:'كل عروض الولاء',sub:'العروض الحالية من برامج الولاء السعودية والعالمية — من الصفحات والحسابات الرسمية.',
 search:'ابحث عن برنامج أو شريك…',today:'اليوم',programs:'البرامج',news:'النشرات',
 all:'الكل',airline:'طيران',non:'غير طيران',saudi:'السعودية',global:'عالمي',view:'شوف العرض ↗',ends:'ينتهي',offers:'عرض',
@@ -232,7 +242,7 @@ period:'الفترة',year:'السنة',month:'الشهر',allmonths:'كل ال�
 months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
 monthsShort:['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'],
 noneperiod:'ما فيه شيء بهالفترة للحين.',published:'نُشر',
-filters:'الفلاتر',sector:'القطاع',platform:'المنصة',apply:'عرض النتائج',clear:'مسح الكل',clearone:'مسح'}};
+filters:'الفلاتر',sector:'القطاع',todayTitle:'عروض اليوم',todaySub:'أحدث العروض الموثقة من الصفحات والحسابات الرسمية.',programsSub:'برامج الولاء السعودية والعالمية، الأكبر أولًا.',newsSub:'النشرات كما وصلت بالضبط.',platform:'المنصة',apply:'عرض النتائج',clear:'مسح الكل',clearone:'مسح'}};
 let lang='en',tab='today',filter='all',plat='all',DATA=null,NEWS=[],selYear='all',selMonth='all';
 let draft=null; /* {filter,plat,selYear,selMonth} while the sheet is open */
 let myName=localStorage.getItem('loyaltyName')||'';
@@ -257,9 +267,9 @@ function platBadge(p){const x=PLAT[p]||PLAT.website;const ic=x[1].startsWith('ht
 function card(o){const t=T[lang];
  const title=lang==='ar'?o.title:(o.titleEn||o.title),sum=lang==='ar'?o.summary:(o.summaryEn||o.summary);
  const det=(lang==='ar'?o.detailsAr:o.detailsEn)||[];
- const col=esc(o.programColor||'#00573f');
+ const col=esc(o.programColor||'#006C35');
  const hero=o.image?`<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener"><img class="hero" src="${esc(o.image)}" alt="" loading="lazy"></a>`
-  :`<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener" style="text-decoration:none"><div class="tile" style="background:linear-gradient(150deg,#002e21,${col} 78%)">${o.logo?`<img src="${o.logo}" alt="">`:''}<span>${esc(lang==='ar'?o.programNameAr:o.programName)}</span></div></a>`;
+  :`<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener" style="text-decoration:none"><div class="tile" style="border-bottom:3px solid ${col}">${o.logo?`<img src="${o.logo}" alt="">`:''}<span>${esc(lang==='ar'?o.programNameAr:o.programName)}</span></div></a>`;
  return `<article class="card">${hero}<div class="body"><div class="meta">${o.logo?`<img class="plogo" src="${o.logo}" alt="">`:''}
  <b>${esc(lang==='ar'?o.programNameAr:o.programName)}</b>${platBadge(o.platform)}
  ${offerDate(o)?`<span>${t.published} ${esc(offerDate(o).slice(0,10))}</span>`:''}${o.endsAt?`<span>${t.ends} ${esc(o.endsAt)}</span>`:''}</div>
@@ -319,7 +329,7 @@ function renderActiveBar(){const t=T[lang],tags=[];
  const fc=$('fcount'),n=activeCount();fc.textContent=n;fc.className='fcount'+(n?' show':'')}
 
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
- $('langbtn').textContent=lang==='en'?'العربية':'English';$('brandsub').textContent=t.brand;$('title').textContent=t.title;
+ $('langbtn').textContent=lang==='en'?'العربية':'English';$('title').textContent=t.title;$('footname').textContent=t.title;$('footsub').textContent=t.sub;
  $('subtitle').textContent=t.sub;$('q').placeholder=t.search;$('filterlbl').textContent=t.filters;
  $('updated').textContent=DATA?`${t.updated} ${esc((DATA.generatedAt||'').slice(0,16).replace('T',' '))} UTC`:'';
  renderActiveBar();
@@ -327,20 +337,20 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
  if(tab==='programs'){const list=DATA.programs.filter(p=>{
    const hay=norm([p.name,p.nameAr,(p.aliases||[]).join(' ')].join(' '));
    return (!q||norm(q).split(/\s+/).every(w=>hay.includes(w)))&&(filter==='all'||p.type===filter||p.scope===filter)});
-  html=list.map(p=>`<div class="prow" data-prog="${esc(p.name)}">${p.logo?`<img src="${p.logo}" alt="">`:''}
+  html=`<section class="sec"><h2 class="sec-title">${t.programs}</h2><p class="sec-sub">${t.programsSub}</p>`+list.map(p=>`<div class="prow" data-prog="${esc(p.name)}">${p.logo?`<img src="${p.logo}" alt="">`:''}
    <div class="tx"><b>${esc(lang==='ar'?p.nameAr:p.name)}</b><span>${esc(lang==='ar'?p.name:p.nameAr)} · ${p.scope==='saudi'?t.saudi:t.global}</span></div>
-   <span class="n">${p.offerCount} ${t.offers}</span></div>`).join('')||`<div class="empty">${t.none}</div>`;
+   <span class="n">${p.offerCount} ${t.offers}</span></div>`).join('')+(list.length?'':`<div class="empty">${t.none}</div>`)+`</section>`;
  }else if(tab==='news'){const list=NEWS.filter(n=>inPeriod(n.receivedAt)&&(!q||norm([n.subject,n.sender,n.preview].join(' ')).includes(norm(q)))).sort((a,b)=>(b.receivedAt||'').localeCompare(a.receivedAt||''));
-  html=`<div class="newshead"><b>${esc(myName?t.yournews(myName):t.newsletters)}</b><button id="changename">${myName?t.change:t.addname}</button></div>`
+  html=`<section class="sec alt"><div class="newshead"><h2 class="sec-title" style="margin:0">${esc(myName?t.yournews(myName):t.newsletters)}</h2><button id="changename">${myName?t.change:t.addname}</button></div><p class="sec-sub">${t.newsSub}</p>`
    +groupByMonth(list,n=>n.receivedAt,n=>`<div class="prow" data-news="${n.id}">${n.logo?`<img src="${n.logo}" alt="">`:''}
    <div class="tx"><b>${esc(personalize(n.subject))}</b><span>${esc(n.sender)} · ${esc((n.receivedAt||'').slice(0,10))}</span>
-   <span>${esc(personalize(n.preview||'').slice(0,110))}</span></div><span class="chev">›</span></div>`)+(list.length?'':`<div class="empty">${(selYear!=='all'||selMonth!=='all')?t.noneperiod:t.nonews}</div>`);
+   <span>${esc(personalize(n.preview||'').slice(0,110))}</span></div><span class="chev">›</span></div>`)+(list.length?'':`<div class="empty">${(selYear!=='all'||selMonth!=='all')?t.noneperiod:t.nonews}</div>`)+`</section>`;
  }else{let list=DATA.offers.filter(o=>matches(o,q)&&inPeriod(offerDate(o)));
   if(filter!=='all')list=list.filter(o=>{const p=prog(o.programSlug)||{};return p.type===filter||p.scope===filter});
   if(plat!=='all')list=list.filter(o=>o.platform===plat||(plat==='x'&&o.platform==='twitter'));
-  html=(list.length?((selYear!=='all'||selMonth!=='all')
+  html=`<section class="sec alt"><h2 class="sec-title">${t.todayTitle}</h2><p class="sec-sub">${t.todaySub}</p>`+(list.length?((selYear!=='all'||selMonth!=='all')
    ?groupByMonth([...list].sort((a,b)=>offerDate(b).localeCompare(offerDate(a))),offerDate,card)
-   :list.map(card).join('')):`<div class="empty">${(selYear!=='all'||selMonth!=='all')?t.noneperiod:t.none}</div>`)}
+   :list.map(card).join('')):`<div class="empty">${(selYear!=='all'||selMonth!=='all')?t.noneperiod:t.none}</div>`)+`</section>`}
  $('main').innerHTML=html;
  document.querySelectorAll('[data-prog]').forEach(e=>e.onclick=()=>{$('q').value=e.dataset.prog;tab='today';render();scrollTo(0,0)});
  document.querySelectorAll('[data-news]').forEach(e=>e.onclick=()=>openNews(+e.dataset.news));

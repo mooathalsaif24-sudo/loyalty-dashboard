@@ -15,7 +15,7 @@ button{font-family:inherit}
 .wrap{max-width:820px;margin:0 auto;padding:0 0 118px}
 
 /* ---------- Sticky white header, bare green emblem ---------- */
-.topbar{position:sticky;top:0;z-index:20;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad-x) 0;
+.topbar{position:sticky;top:0;z-index:25;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad-x) 0;
  background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
 .logo{width:56px;height:56px;display:block;flex:0 0 auto}
 .lang{margin-inline-start:auto;background:#fff;color:var(--ink);border:1px solid #D8D8D8;border-radius:999px;
@@ -23,18 +23,20 @@ button{font-family:inherit}
 .lang:active{border-color:var(--green);color:var(--green)}
 
 /* ---------- Light hero (sand), one title ---------- */
-.herohead{background:var(--sand);padding:40px var(--pad-x) 34px}
-h1{font-size:34px;line-height:1.1;letter-spacing:-.4px;margin:0 0 10px;font-weight:800;color:var(--ink)}
+.herohead{background:var(--sand);padding:26px var(--pad-x) 22px}
+h1{font-size:30px;line-height:1.1;letter-spacing:-.4px;margin:0 0 10px;font-weight:800;color:var(--ink)}
 .sub{color:var(--grey);font-size:15px;line-height:1.55;max-width:36em}
 .updated{margin-top:14px;font-size:13px;color:var(--grey)}
 
 /* ---------- Search + filters ---------- */
-.searchsec{background:#fff;padding:22px var(--pad-x) 6px}
+.searchsec{position:sticky;top:calc(64px + env(safe-area-inset-top));z-index:19;background:rgba(255,255,255,.97);
+ backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);
+ border-bottom:1px solid var(--line);padding:10px var(--pad-x) 9px}
 .searchrow{display:flex;gap:10px}
-.searchbox{flex:1;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:52px}
+.searchbox{flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 13px;min-height:44px}
 .searchbox:focus-within{border-color:var(--green)}
 .searchbox svg{width:19px;height:19px;color:var(--green);flex:0 0 auto}
-.search{flex:1;min-width:0;border:0;background:none;font-size:16px;padding:14px 0;outline:none;color:var(--ink)}
+.search{flex:1;min-width:0;border:0;background:none;font-size:16px;padding:10px 0;outline:none;color:var(--ink)}
 .search::placeholder{color:#9aa39d}
 .filterbtn{flex:0 0 auto;display:flex;align-items:center;gap:8px;background:var(--green-cta);color:#fff;border:0;
  border-radius:var(--radius-btn);padding:0 22px;min-height:52px;font-size:15px;font-weight:600;cursor:pointer}
@@ -43,7 +45,7 @@ h1{font-size:34px;line-height:1.1;letter-spacing:-.4px;margin:0 0 10px;font-weig
 .fcount{background:#fff;color:var(--green);min-width:21px;height:21px;border-radius:999px;font-size:12.5px;font-weight:800;
  display:none;align-items:center;justify-content:center;padding:0 6px}
 .fcount.show{display:inline-flex}
-.activebar{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px;font-size:13px;color:var(--grey)}
+.activebar{display:none;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 2px;font-size:13px;color:var(--grey)}
 .activebar.show{display:flex}
 .atag{background:var(--mint);border:0;color:var(--green);border-radius:6px;padding:6px 10px;font-weight:600;font-size:12.5px;
  display:inline-flex;gap:7px;align-items:center;cursor:pointer}
@@ -51,13 +53,21 @@ h1{font-size:34px;line-height:1.1;letter-spacing:-.4px;margin:0 0 10px;font-weig
 .clearall{background:none;border:0;color:var(--green);font-weight:700;font-size:13px;cursor:pointer;padding:6px 2px}
 
 /* ---------- One-tap quick categories ---------- */
-.quickrow{display:flex;gap:9px;overflow-x:auto;padding:14px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.quickrow::-webkit-scrollbar{display:none}
-.qchip{flex:0 0 auto;min-height:50px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);
- background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.quickrow,.platrow{display:flex;gap:7px;overflow-x:auto;padding:9px 0 1px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+ margin:0 calc(-1*var(--pad-x));padding-inline:var(--pad-x)}
+.quickrow::-webkit-scrollbar,.platrow::-webkit-scrollbar{display:none}
+.qchip{flex:0 0 auto;min-height:38px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);
+ background:#fff;color:var(--ink);font-size:14.5px;font-weight:700;cursor:pointer}
 .qchip.on{background:var(--green);border-color:var(--green);color:#fff}
-.qchip.more{border-color:var(--green);color:var(--green);display:inline-flex;align-items:center;gap:8px}
-.qchip.more .fcount{background:var(--green);color:#fff}
+.platrow{padding-top:8px}
+.pchip{flex:0 0 auto;min-height:42px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;
+ color:var(--ink);font-size:13.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.pchip svg{width:18px;height:18px;flex:0 0 auto;display:block}
+.pchip .pc{font-size:11.5px;color:var(--grey);background:var(--sand);border-radius:999px;padding:2px 7px;font-weight:700}
+.pchip.on{background:var(--mint);border-color:var(--green);color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.pchip.on .pc{background:#fff;color:var(--green)}
+.pchip.period{border-color:var(--green);color:var(--green)}
+.pchip.period .fcount{background:var(--green);color:#fff}
 
 /* ---------- Sections like saudia.com ---------- */
 .sec{padding:48px var(--pad-x) 52px;background:#fff}
@@ -73,18 +83,18 @@ h1{font-size:34px;line-height:1.1;letter-spacing:-.4px;margin:0 0 10px;font-weig
 .card{background:#fff;border-radius:var(--radius-card);overflow:hidden;margin:16px 0;border:0;box-shadow:none}
 .sec:not(.alt):not(.mint) .card{background:var(--sand)}
 .hero{display:block;width:100%;aspect-ratio:16/8.5;object-fit:cover;background:var(--mint)}
-.tile{aspect-ratio:16/7.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+.tile{aspect-ratio:16/6.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
  background:var(--mint);color:var(--ink);padding:22px;text-align:center}
-.tile img{width:72px;height:72px;object-fit:contain}
-.tile span{font-size:22px;font-weight:800;letter-spacing:.1px;color:var(--green)}
+.tile img{width:54px;height:54px;object-fit:contain}
+.tile span{font-size:19px;font-weight:800;letter-spacing:.1px;color:var(--green)}
 .body{padding:18px 20px 20px}
 .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--grey)}
-.meta img.plogo{width:26px;height:26px;object-fit:contain}
+.meta img.plogo{width:22px;height:22px;object-fit:contain}
 .meta b{color:var(--green);font-size:13.5px}
 .badge{display:inline-flex;align-items:center;gap:5px;background:var(--mint);border-radius:6px;padding:4px 8px;
  font-weight:600;font-size:12px;color:var(--green)}
 .sec.mint .badge,.sec:not(.alt):not(.mint) .badge{background:#fff}
-.badge img{width:15px;height:15px;border-radius:3px}
+.badge svg{width:14px;height:14px;display:block}
 h2{font-size:19px;line-height:1.32;margin:11px 0 6px;letter-spacing:-.2px;font-weight:700}
 .sum{color:#33463c;line-height:1.6;font-size:15px}
 ul.det{margin:11px 0 2px;padding-inline-start:19px;color:#33463c;line-height:1.65;font-size:14.5px}
@@ -95,9 +105,9 @@ ul.det li::marker{color:var(--green)}
 
 /* ---------- Program / newsletter flat rows ---------- */
 .prow{display:flex;align-items:center;gap:14px;background:var(--sand);border-radius:var(--radius-card);
- padding:16px 18px;margin:12px 0;cursor:pointer;border:0;box-shadow:none}
+ padding:14px 16px;margin:11px 0;cursor:pointer;border:0;box-shadow:none}
 .sec.alt .prow,.sec.mint .prow{background:#fff}
-.prow img{width:48px;height:48px;object-fit:contain;flex:0 0 auto}
+.prow img{width:40px;height:40px;object-fit:contain;flex:0 0 auto}
 .prow .tx{min-width:0}.prow b{font-size:16px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .prow span{display:block;color:var(--grey);font-size:13.5px;margin-top:3px;line-height:1.45}
 .prow .n{margin-inline-start:auto;background:var(--mint);color:var(--green);font-weight:700;border-radius:6px;
@@ -124,6 +134,12 @@ nav button{background:none;border:0;font-size:12.5px;font-weight:600;color:#98a2
  display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 20px;border-radius:6px}
 nav button.on{color:var(--green);font-weight:800}
 nav svg{width:24px;height:24px}
+nav svg.gmail{width:27px;height:27px}
+nav button:not(.on) svg.gmail{filter:grayscale(.3);opacity:.6}
+.gbadge{display:inline-flex;align-items:center;gap:5px;vertical-align:-3px}
+.gbadge svg{width:16px;height:16px;display:block}
+.newshead .gmail{width:27px;height:27px;flex:0 0 auto}
+.reader .bar .gmail{width:24px;height:24px;flex:0 0 auto}
 
 /* ---------- Filter bottom sheet, light identity ---------- */
 .sheetwrap{position:fixed;inset:0;z-index:30;display:none}
@@ -147,7 +163,7 @@ nav svg{width:24px;height:24px}
 .fopt{display:flex;align-items:center;justify-content:space-between;gap:7px;background:var(--sand);border:1.5px solid transparent;
  border-radius:14px;padding:15px 16px;font-size:16.5px;font-weight:700;color:var(--ink);cursor:pointer;min-height:62px;text-align:start}
 .fopt .lab{display:flex;align-items:center;gap:8px;min-width:0}
-.fopt img{width:19px;height:19px;border-radius:4px;flex:0 0 auto}
+.fopt svg{width:19px;height:19px;flex:0 0 auto}
 .fopt .c{font-size:12.5px;color:var(--grey);background:#fff;border-radius:999px;padding:3px 9px;font-weight:700;flex:0 0 auto}
 .fopt.on{background:var(--green);border-color:var(--green);color:#fff}
 .fopt.on .c{background:rgba(255,255,255,.22);color:#fff}
@@ -172,7 +188,7 @@ nav svg{width:24px;height:24px}
 .backbar .allbtn{background:#fff;color:var(--green);border:1.5px solid var(--green);border-radius:var(--radius-btn);
  padding:12px 20px;min-height:52px;font-size:15.5px;font-weight:700;cursor:pointer}
 .proghead{display:flex;align-items:center;gap:16px;margin:0 0 8px}
-.proghead img{width:64px;height:64px;object-fit:contain;flex:0 0 auto}
+.proghead img{width:48px;height:48px;object-fit:contain;flex:0 0 auto}
 .proghead .sec-title{margin:0}.proghead .sec-sub{margin:4px 0 0}
 .namegate{position:fixed;inset:0;z-index:50;color:var(--ink);display:flex;align-items:center;justify-content:center;
  padding:24px;background:var(--sand)}
@@ -208,6 +224,7 @@ nav svg{width:24px;height:24px}
  </div>
 </div>
 <div class="quickrow" id="quickrow"></div>
+<div class="platrow" id="platrow"></div>
 <div class="activebar" id="activebar"></div>
 </section>
 <main id="main"></main>
@@ -229,12 +246,19 @@ nav svg{width:24px;height:24px}
 <div id="reader"></div>
 <div id="namegate"></div>
 <script>
-const PLAT={website:['Website','🌐'],instagram:['Instagram','https://www.google.com/s2/favicons?domain=instagram.com&sz=64'],
-x:['X (Twitter)','https://www.google.com/s2/favicons?domain=x.com&sz=64'],twitter:['X (Twitter)','https://www.google.com/s2/favicons?domain=x.com&sz=64'],
-facebook:['Facebook','https://www.google.com/s2/favicons?domain=facebook.com&sz=64'],
-tiktok:['TikTok','https://www.google.com/s2/favicons?domain=tiktok.com&sz=64'],
-linkedin:['LinkedIn','https://www.google.com/s2/favicons?domain=linkedin.com&sz=64'],
-youtube:['YouTube','https://www.google.com/s2/favicons?domain=youtube.com&sz=64']};
+const PLAT={website:'Website',instagram:'Instagram',x:'X',twitter:'X',facebook:'Facebook',tiktok:'TikTok',linkedin:'LinkedIn',youtube:'YouTube'};
+const ICONS={
+instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FEDA75"/><stop offset=".35" stop-color="#FA7E1E"/><stop offset=".6" stop-color="#D62976"/><stop offset=".85" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/></linearGradient></defs><path fill="url(#igg)" d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>',
+x:'<svg viewBox="0 0 24 24" fill="#000" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>',
+facebook:'<svg viewBox="0 0 24 24" fill="#0866FF" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>',
+tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#25F4EE" transform="translate(-.7,.7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#FE2C55" transform="translate(.7,-.7)" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/><path fill="#000" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
+linkedin:'<svg viewBox="0 0 24 24" fill="#0A66C2" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>',
+youtube:'<svg viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
+gmail:'<svg class="gmail" viewBox="0 0 24 24" fill="#EA4335" role="img" aria-label="Gmail"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>',
+website:'<svg viewBox="0 0 24 24" fill="none" stroke="#006C35" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.6 3.9 9S14.6 18.5 12 21c-2.6-2.5-3.9-5.6-3.9-9S9.4 5.5 12 3z"/></svg>',
+all:'<svg viewBox="0 0 24 24" fill="#006C35" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>',
+period:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'};
+const platIcon=k=>ICONS[k]||ICONS.website;
 const T={en:{brand:'All Loyalty Offers',title:'All Loyalty Offers',sub:'Current offers from Saudi & global loyalty programs — official pages and social accounts.',
 search:'Search a program or partner…',today:'Today',programs:'Programs',news:'Newsletters',
 all:'All',airline:'Airlines',non:'Non-airline',saudi:'Saudi',global:'Global',view:'View offer ↗',ends:'Ends',offers:'offers',
@@ -245,7 +269,7 @@ period:'Period',year:'Year',month:'Month',allmonths:'All months',
 months:['January','February','March','April','May','June','July','August','September','October','November','December'],
 monthsShort:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
 noneperiod:'Nothing in this period yet.',published:'Published',
-filters:'Filters',more:'More filters',done:'Done',sector:'Sector',backPrograms:'‹ Back to programs',backNews:'‹ Back to newsletters',allOffers:'All offers',todayTitle:"Today's offers",todaySub:'The latest verified offers from official pages and social accounts.',programsSub:'Saudi & global loyalty programs, biggest first.',newsSub:'The exact newsletters, as they arrived.',platform:'Platform',apply:'Done',clear:'Clear all',clearone:'Clear'},
+filters:'Filters',more:'Period',web:'Website',done:'Done',sector:'Sector',backPrograms:'‹ Back to programs',backNews:'‹ Back to newsletters',allOffers:'All offers',todayTitle:"Today's offers",todaySub:'The latest verified offers from official pages and social accounts.',programsSub:'Saudi & global loyalty programs, biggest first.',newsSub:'The exact newsletters, as they arrived.',platform:'Platform',apply:'Done',clear:'Clear all',clearone:'Clear'},
 ar:{brand:'كل عروض الولاء',title:'كل عروض الولاء',sub:'العروض الحالية من برامج الولاء السعودية والعالمية — من الصفحات والحسابات الرسمية.',
 search:'ابحث عن برنامج أو شريك…',today:'اليوم',programs:'البرامج',news:'النشرات',
 all:'الكل',airline:'طيران',non:'غير طيران',saudi:'السعودية',global:'عالمي',view:'شوف العرض ↗',ends:'ينتهي',offers:'عرض',
@@ -256,7 +280,7 @@ period:'الفترة',year:'السنة',month:'الشهر',allmonths:'كل ال�
 months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
 monthsShort:['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'],
 noneperiod:'ما فيه شيء بهالفترة للحين.',published:'نُشر',
-filters:'الفلاتر',more:'فلاتر أكثر',done:'تم',sector:'القطاع',backPrograms:'رجوع للبرامج ›',backNews:'رجوع للنشرات ›',allOffers:'كل العروض',todayTitle:'عروض اليوم',todaySub:'أحدث العروض الموثقة من الصفحات والحسابات الرسمية.',programsSub:'برامج الولاء السعودية والعالمية، الأكبر أولًا.',newsSub:'النشرات كما وصلت بالضبط.',platform:'المنصة',apply:'تم',clear:'مسح الكل',clearone:'مسح'}};
+filters:'الفلاتر',more:'الفترة',web:'الموقع',done:'تم',sector:'القطاع',backPrograms:'رجوع للبرامج ›',backNews:'رجوع للنشرات ›',allOffers:'كل العروض',todayTitle:'عروض اليوم',todaySub:'أحدث العروض الموثقة من الصفحات والحسابات الرسمية.',programsSub:'برامج الولاء السعودية والعالمية، الأكبر أولًا.',newsSub:'النشرات كما وصلت بالضبط.',platform:'المنصة',apply:'تم',clear:'مسح الكل',clearone:'مسح'}};
 let lang='en',tab='today',filter='all',plat='all',DATA=null,NEWS=[],selYear='all',selMonth='all';
 let selProg=null,progScroll=0,newsScroll=0,readerId=null;
 let myName=localStorage.getItem('loyaltyName')||'';
@@ -276,8 +300,8 @@ function prog(slug){return DATA.programs.find(p=>p.slug===slug)}
 function matches(o,q){if(!q)return true;const p=prog(o.programSlug)||{};
  const hay=norm([o.programName,o.programNameAr,o.title,o.titleEn,o.summary,o.summaryEn,o.sourceName,(p.aliases||[]).join(' ')].join(' '));
  return norm(q).split(/\s+/).every(w=>hay.includes(w))}
-function platBadge(p){const x=PLAT[p]||PLAT.website;const ic=x[1].startsWith('http')?`<img src="${x[1]}" alt="">`:x[1];
- return `<span class="badge">${ic}${x[0]}</span>`}
+function platBadge(p){const k=PLAT[p]?p:'website';
+ return `<span class="badge">${platIcon(k)}${PLAT[k]}</span>`}
 function card(o){const t=T[lang];
  const title=lang==='ar'?o.title:(o.titleEn||o.title),sum=lang==='ar'?o.summary:(o.summaryEn||o.summary);
  const det=(lang==='ar'?o.detailsAr:o.detailsEn)||[];
@@ -292,7 +316,7 @@ function card(o){const t=T[lang];
  <a class="view" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">${t.view}</a></div></article>`}
 
 /* ---------- Filters: one button + bottom sheet ---------- */
-const activeCount=()=>(plat!=='all')+(selYear!=='all')+(selMonth!=='all');
+const activeCount=()=>(selYear!=='all')+(selMonth!=='all');
 function sectorOpts(){const t=T[lang];
  return [['all',t.all],['airline',t.airline],['non_airline',t.non],['saudi',t.saudi],['global',t.global]]}
 function sectorCount(k){if(k==='all')return DATA.offers.length;
@@ -305,17 +329,12 @@ function optBtn(group,k,label,count,icon){
  return `<button class="fopt ${on?'on':''}" data-g="${group}" data-k="${k}" aria-pressed="${on}">
   <span class="lab">${icon||''}${esc(label)}</span><span class="c">${count}</span></button>`}
 function renderSheet(){const t=T[lang];
- $('sheettitle').textContent=t.filters;$('sheetclear').textContent=t.clear;$('sheetapply').textContent=t.apply;
+ $('sheettitle').textContent=t.period;$('sheetclear').textContent=t.clear;$('sheetapply').textContent=t.apply;
  const dates=periodDates();
  const years=[...new Set(['2025','2026',...dates.map(d=>d.slice(0,4))])].sort();
  const md=dates.filter(d=>selYear==='all'||d.startsWith(selYear));
  $('sheetbody').innerHTML=
-  `<section class="fsec"><h3>${t.platform}</h3><div class="fopts">${
-    ['all','website','instagram','x','facebook','tiktok','linkedin','youtube'].map(k=>{
-     const x=k==='all'?[t.all,'']:PLAT[k];
-     const ic=x[1]&&x[1].startsWith('http')?`<img src="${x[1]}" alt="">`:(x[1]?`<span>${x[1]}</span>`:'');
-     return optBtn('plat',k,x[0],platCount(k),ic)}).join('')}</div></section>`
- +`<section class="fsec"><h3>${t.period} · ${t.year}</h3><div class="fopts">${
+  `<section class="fsec"><h3>${t.period} · ${t.year}</h3><div class="fopts">${
     optBtn('selYear','all',t.all,dates.length)
     +years.map(y=>optBtn('selYear',y,y,dates.filter(d=>d.startsWith(y)).length)).join('')}</div></section>`
  +`<section class="fsec"><h3>${t.period} · ${t.month}</h3><div class="fopts months">${
@@ -329,7 +348,7 @@ function openSheet(){renderSheet();
  $('sheetwrap').classList.add('open');document.body.style.overflow='hidden'}
 function closeSheet(){$('sheetwrap').classList.remove('open');document.body.style.overflow=''}
 function renderActiveBar(){const t=T[lang],tags=[];
- if(plat!=='all')tags.push(['plat',(PLAT[plat]||[])[0]]);
+ if(plat!=='all')tags.push(['plat',plat==='website'?t.web:PLAT[plat]]);
  if(selYear!=='all')tags.push(['selYear',selYear]);
  if(selMonth!=='all')tags.push(['selMonth',t.months[+selMonth-1]]);
  const bar=$('activebar');bar.className='activebar'+(tags.length?' show':'');
@@ -343,9 +362,14 @@ function renderActiveBar(){const t=T[lang],tags=[];
 
 function renderQuick(){const t=T[lang];
  $('quickrow').innerHTML=sectorOpts().map(([k,v])=>
-  `<button class="qchip ${filter===k?'on':''}" data-q="${k}" aria-pressed="${filter===k}">${esc(v)}</button>`).join('')
-  +`<button class="qchip more" id="openfilters" aria-haspopup="dialog">⚙ ${t.more}<span class="fcount" id="fcount"></span></button>`;
+  `<button class="qchip ${filter===k?'on':''}" data-q="${k}" aria-pressed="${filter===k}">${esc(v)}</button>`).join('');
  document.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>{filter=e.dataset.q;render()});
+ const plats=[['all',t.all],['website',t.web],['instagram','Instagram'],['x','X'],['facebook','Facebook'],
+  ['tiktok','TikTok'],['linkedin','LinkedIn'],['youtube','YouTube']];
+ $('platrow').innerHTML=plats.map(([k,v])=>
+  `<button class="pchip ${plat===k?'on':''}" data-plat="${k}" aria-pressed="${plat===k}">${platIcon(k)}${esc(v)}<span class="pc">${DATA?platCount(k):''}</span></button>`).join('')
+  +`<button class="pchip period" id="openfilters" aria-haspopup="dialog">${ICONS.period}${t.period}<span class="fcount" id="fcount"></span></button>`;
+ document.querySelectorAll('[data-plat]').forEach(e=>e.onclick=()=>{plat=e.dataset.plat;render()});
  $('openfilters').onclick=()=>{if(DATA)openSheet()}}
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  $('langbtn').textContent=lang==='en'?'العربية':'English';$('title').textContent=t.title;$('footname').textContent=t.title;$('footsub').textContent=t.sub;
@@ -360,9 +384,9 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
    <div class="tx"><b>${esc(lang==='ar'?p.nameAr:p.name)}</b><span>${esc(lang==='ar'?p.name:p.nameAr)} · ${p.scope==='saudi'?t.saudi:t.global}</span></div>
    <span class="n">${p.offerCount} ${t.offers}</span></div>`).join('')+(list.length?'':`<div class="empty">${t.none}</div>`)+`</section>`;
  }else if(tab==='news'){const list=NEWS.filter(n=>inPeriod(n.receivedAt)&&(!q||norm([n.subject,n.sender,n.preview].join(' ')).includes(norm(q)))).sort((a,b)=>(b.receivedAt||'').localeCompare(a.receivedAt||''));
-  html=`<section class="sec alt"><div class="newshead"><h2 class="sec-title" style="margin:0">${esc(myName?t.yournews(myName):t.newsletters)}</h2><button id="changename">${myName?t.change:t.addname}</button></div><p class="sec-sub">${t.newsSub}</p>`
+  html=`<section class="sec alt"><div class="newshead">${ICONS.gmail}<h2 class="sec-title" style="margin:0">${esc(myName?t.yournews(myName):t.newsletters)}</h2><button id="changename">${myName?t.change:t.addname}</button></div><p class="sec-sub">${t.newsSub}</p>`
    +groupByMonth(list,n=>n.receivedAt,n=>`<div class="prow" data-news="${n.id}">${n.logo?`<img src="${n.logo}" alt="">`:''}
-   <div class="tx"><b>${esc(personalize(n.subject))}</b><span>${esc(n.sender)} · ${esc((n.receivedAt||'').slice(0,10))}</span>
+   <div class="tx"><b>${esc(personalize(n.subject))}</b><span><span class="gbadge">${ICONS.gmail}</span> ${esc(n.sender)} · ${esc((n.receivedAt||'').slice(0,10))}</span>
    <span>${esc(personalize(n.preview||'').slice(0,110))}</span></div><span class="chev">›</span></div>`)+(list.length?'':`<div class="empty">${(selYear!=='all'||selMonth!=='all')?t.noneperiod:t.nonews}</div>`)+`</section>`;
  }else{let list=DATA.offers.filter(o=>matches(o,q)&&inPeriod(offerDate(o)));
   if(selProg)list=list.filter(o=>o.programSlug===selProg);
@@ -385,9 +409,9 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
  const cn=$('changename');if(cn)cn.onclick=()=>showNameGate(true);
  const icons={today:'<path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7h-6v7H4a1 1 0 0 1-1-1z" fill="currentColor"/>',
  programs:'<rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/>',
- news:'<rect x="2" y="5" width="20" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/>'};
+ news:ICONS.gmail};
  $('tabs').innerHTML=[['today',t.today],['programs',t.programs],['news',t.news]].map(([k,v])=>
-  `<button class="${tab===k?'on':''}" data-tab="${k}"><svg viewBox="0 0 24 24">${icons[k]}</svg>${v}</button>`).join('');
+  `<button class="${tab===k?'on':''}" data-tab="${k}">${k==='news'?icons[k]:`<svg viewBox="0 0 24 24">${icons[k]}</svg>`}${v}</button>`).join('');
  document.querySelectorAll('[data-tab]').forEach(e=>e.onclick=()=>{tab=e.dataset.tab;selProg=null;render();scrollTo(0,0)})}
 function openProgram(slug,push=true){progScroll=scrollY;selProg=slug;$('q').value='';tab='today';
  if(push)history.pushState({view:'program',slug},'');render();scrollTo(0,0)}
@@ -406,7 +430,7 @@ function openNews(id,push=true){const n=NEWS.find(x=>x.id===id);if(!n)return;con
   :`<pre style="white-space:pre-wrap;font-family:inherit;padding:20px">${esc(personalize(n.text||n.preview||''))}</pre>`;
  if(push)history.pushState({view:'news',id},'');
  document.body.style.overflow='hidden';
- $('reader').innerHTML=`<div class="reader"><div class="bar"><button class="back" id="backnews">${t.backNews}</button>
+ $('reader').innerHTML=`<div class="reader"><div class="bar"><button class="back" id="backnews">${t.backNews}</button>${ICONS.gmail}
  <div class="rt"><b>${esc(personalize(n.subject))}</b><div class="sub">${esc(n.sender)} · ${esc((n.receivedAt||'').slice(0,10))}</div></div></div>
  <iframe sandbox="" title="${esc(personalize(n.subject))}" srcdoc="${esc(content)}"></iframe></div>`;
  $('backnews').onclick=()=>closeNews()}
@@ -432,7 +456,7 @@ if(!myName&&!localStorage.getItem('loyaltyNameSkipped'))showNameGate(false);
 $('langbtn').onclick=()=>{lang=lang==='en'?'ar':'en';render()};
 $('q').addEventListener('input',render);
 $('scrim').onclick=closeSheet;$('sheetclose').onclick=closeSheet;
-$('sheetclear').onclick=()=>{plat=selYear=selMonth='all';renderSheet();render()};
+$('sheetclear').onclick=()=>{selYear=selMonth='all';renderSheet();render()};
 $('sheetapply').onclick=()=>{closeSheet()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeSheet();if(readerId!==null)closeNews()}});
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('newsletters.json').then(r=>r.json()).catch(()=>({newsletters:[]}))])

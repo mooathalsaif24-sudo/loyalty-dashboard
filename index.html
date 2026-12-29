@@ -47,6 +47,8 @@ nav button.on{color:var(--green)}nav svg{width:24px;height:24px}
 .namegate .lang{position:absolute;top:18px;inset-inline-end:18px}
 .newshead{display:flex;align-items:center;gap:10px;margin:6px 2px 4px}.newshead b{font-size:19px}
 .newshead button{margin-inline-start:auto;background:none;border:0;color:var(--green);font-weight:700;font-size:14px;cursor:pointer}
+.datebar{display:flex;gap:8px;align-items:center;margin:2px 0 4px}.datebar .lbl{font-size:13px;font-weight:700;color:var(--mut);flex:0 0 auto}
+.monthhead{font-size:17px;font-weight:800;margin:20px 2px 2px}.monthhead span{color:var(--mut);font-weight:600;font-size:13.5px}
 </style></head><body>
 <div class="wrap">
 <header><img class="logo" src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="Saudia AlFursan">
@@ -57,6 +59,8 @@ nav button.on{color:var(--green)}nav svg{width:24px;height:24px}
 <input class="search" id="q" type="search">
 <div class="chips" id="filters"></div>
 <div class="chips" id="platforms"></div>
+<div class="datebar"><span class="lbl" id="datelbl"></span><div class="chips" id="years" style="margin:0;padding-bottom:2px"></div></div>
+<div class="chips" id="months"></div>
 <main id="main"></main>
 </div>
 <nav id="tabs"></nav>
@@ -72,17 +76,25 @@ youtube:['YouTube','https://www.google.com/s2/favicons?domain=youtube.com&sz=64'
 const T={en:{brand:'Loyalty offers, live',title:'Loyalty',sub:'Current loyalty offers — Saudi & global, from official pages and social accounts',
 search:'Search a program or partner… e.g. AlFursan or الفرسان',today:'Today',programs:'Programs',news:'Newsletters',
 all:'All',airline:'Airlines',non:'Non-airline',saudi:'Saudi',global:'Global',view:'View on site ↗',ends:'Ends',offers:'offers',
-none:'No offers here yet — checking daily.',nonews:'No newsletters yet.',updated:'Updated',new24:'new in 24h',ending:'ending in 7 days',tracked:'programs tracked',back:'← Back',entername:'Enter your name',cont:'Continue',skip:'Skip',yournews:n=>n+"'s newsletters",newsletters:'Newsletters',change:'Change name',addname:'Enter your name'},
+none:'No offers here yet — checking daily.',nonews:'No newsletters yet.',updated:'Updated',new24:'new in 24h',ending:'ending in 7 days',tracked:'programs tracked',back:'← Back',entername:'Enter your name',cont:'Continue',skip:'Skip',yournews:n=>n+"'s newsletters",newsletters:'Newsletters',change:'Change name',addname:'Enter your name',period:'Period',allmonths:'All months',months:['January','February','March','April','May','June','July','August','September','October','November','December'],monthsShort:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],noneperiod:'Nothing in this period yet.',published:'Published'},
 ar:{brand:'عروض الولاء، مباشرة',title:'الولاء',sub:'عروض الولاء الحالية — السعودية والعالم، من الصفحات والحسابات الرسمية',
 search:'ابحث عن برنامج أو شريك… مثال الفرسان أو AlFursan',today:'اليوم',programs:'البرامج',news:'النشرات',
 all:'الكل',airline:'طيران',non:'غير طيران',saudi:'السعودية',global:'عالمي',view:'شوفه بالموقع ↗',ends:'ينتهي',offers:'عرض',
-none:'ما فيه عروض هنا للحين — نتحقق كل يوم.',nonews:'ما فيه نشرات للحين.',updated:'آخر تحديث',new24:'جديد بآخر ٢٤ ساعة',ending:'ينتهي خلال ٧ أيام',tracked:'برنامج نتتبعه',back:'رجوع ←',entername:'اكتب اسمك',cont:'متابعة',skip:'تخطي',yournews:n=>'نشرات '+n,newsletters:'النشرات',change:'غيّر الاسم',addname:'اكتب اسمك'}};
-let lang='en',tab='today',filter='all',plat='all',DATA=null,NEWS=[];
+none:'ما فيه عروض هنا للحين — نتحقق كل يوم.',nonews:'ما فيه نشرات للحين.',updated:'آخر تحديث',new24:'جديد بآخر ٢٤ ساعة',ending:'ينتهي خلال ٧ أيام',tracked:'برنامج نتتبعه',back:'رجوع ←',entername:'اكتب اسمك',cont:'متابعة',skip:'تخطي',yournews:n=>'نشرات '+n,newsletters:'النشرات',change:'غيّر الاسم',addname:'اكتب اسمك',period:'الفترة',allmonths:'كل الشهور',months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],monthsShort:['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'],noneperiod:'ما فيه شيء بهالفترة للحين.',published:'نُشر'}};
+let lang='en',tab='today',filter='all',plat='all',DATA=null,NEWS=[],selYear='all',selMonth='all';
 let myName=localStorage.getItem('loyaltyName')||'';
 const personalize=v=>myName?String(v??'').replace(/\bMooath\b/g,myName):String(v??'');
 const personalizeHtml=v=>myName?String(v??'').replace(/\bMooath\b/g,esc(myName)):String(v??'');
 const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const norm=s=>String(s??'').toLowerCase().replace(/[ً-ٰٟ]/g,'').replace(/[إأآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim();
+const offerDate=o=>o.publishedAt||o.startsAt||'';
+const inPeriod=d=>{if(selYear==='all'&&selMonth==='all')return true;if(!d)return false;
+ return (selYear==='all'||d.slice(0,4)===selYear)&&(selMonth==='all'||d.slice(5,7)===selMonth)};
+function groupByMonth(list,dateFn,renderItem){const t=T[lang];let out='',cur='';
+ list.forEach(x=>{const d=dateFn(x),k=d?d.slice(0,7):'';
+  if(k!==cur){cur=k;const c=list.filter(y=>(dateFn(y)||'').slice(0,7)===k).length;
+   out+=`<div class="monthhead">${k?t.months[+k.slice(5,7)-1]+' '+k.slice(0,4):'—'} <span>· ${c}</span></div>`}
+  out+=renderItem(x)});return out}
 function prog(slug){return DATA.programs.find(p=>p.slug===slug)}
 function matches(o,q){if(!q)return true;const p=prog(o.programSlug)||{};
  const hay=norm([o.programName,o.programNameAr,o.title,o.titleEn,o.summary,o.summaryEn,o.sourceName,(p.aliases||[]).join(' ')].join(' '));
@@ -96,7 +108,7 @@ function card(o){const t=T[lang],p=prog(o.programSlug)||{};
   :`<a href="${esc(o.sourceUrl)}" target="_blank" rel="noopener" style="text-decoration:none"><div class="tile" style="background:${esc(o.programColor||'#046a38')}">${o.logo?`<img src="${o.logo}" alt="">`:''}<span>${esc(lang==='ar'?o.programNameAr:o.programName)}</span></div></a>`;
  return `<article class="card">${hero}<div class="body"><div class="meta">${o.logo?`<img class="plogo" src="${o.logo}" alt="">`:''}
  <b>${esc(lang==='ar'?o.programNameAr:o.programName)}</b>${platBadge(o.platform)}
- ${o.endsAt?`<span>${t.ends} ${esc(o.endsAt)}</span>`:''}</div>
+ ${offerDate(o)?`<span>${t.published} ${esc(offerDate(o).slice(0,10))}</span>`:''}${o.endsAt?`<span>${t.ends} ${esc(o.endsAt)}</span>`:''}</div>
  <h2>${esc(title)}</h2><div class="sum">${esc(sum)}</div>
  ${det.length?`<ul class="det">${det.map(d=>`<li>${esc(d)}</li>`).join('')}</ul>`:''}
  <a class="view" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">${t.view}</a></div></article>`}
@@ -113,6 +125,17 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
   return `<button class="chip ${plat===k?'on':''}" data-p="${k}">${ic}${x[0]} · ${c}</button>`}).join('');
  document.querySelectorAll('[data-f]').forEach(e=>e.onclick=()=>{filter=e.dataset.f;render()});
  document.querySelectorAll('[data-p]').forEach(e=>e.onclick=()=>{plat=e.dataset.p;render()});
+ $('datelbl').textContent=t.period;
+ const dates=(tab==='news'?NEWS.map(n=>n.receivedAt):DATA.offers.map(offerDate)).filter(Boolean);
+ const years=[...new Set(['2025','2026',...dates.map(d=>d.slice(0,4))])].sort();
+ $('years').innerHTML=[['all',t.all],...years.map(y=>[y,y+' · '+dates.filter(d=>d.startsWith(y)).length])]
+  .map(([k,v])=>`<button class="chip ${selYear===k?'on':''}" data-y="${k}">${v}</button>`).join('');
+ const md=dates.filter(d=>selYear==='all'||d.startsWith(selYear));
+ $('months').innerHTML=[['all',t.allmonths],...t.monthsShort.map((m,i)=>{const mm=String(i+1).padStart(2,'0');
+   return [mm,m+' · '+md.filter(d=>d.slice(5,7)===mm).length]})]
+  .map(([k,v])=>`<button class="chip ${selMonth===k?'on':''}" data-m="${k}">${v}</button>`).join('');
+ document.querySelectorAll('[data-y]').forEach(e=>e.onclick=()=>{selYear=e.dataset.y;render()});
+ document.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{selMonth=e.dataset.m;render()});
  const q=$('q').value;let html='';
  if(tab==='programs'){const list=DATA.programs.filter(p=>{
    const hay=norm([p.name,p.nameAr,(p.aliases||[]).join(' ')].join(' '));
@@ -120,15 +143,17 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
   html=list.map(p=>`<div class="prow" data-prog="${esc(p.name)}">${p.logo?`<img src="${p.logo}" alt="">`:''}
    <div><b>${esc(lang==='ar'?p.nameAr:p.name)}</b><span>${esc(lang==='ar'?p.name:p.nameAr)} · ${p.scope==='saudi'?t.saudi:t.global}</span></div>
    <span class="n">${p.offerCount} ${t.offers}</span></div>`).join('')||`<div class="empty">${t.none}</div>`;
- }else if(tab==='news'){const list=NEWS.filter(n=>!q||norm([n.subject,n.sender,n.preview].join(' ')).includes(norm(q)));
+ }else if(tab==='news'){const list=NEWS.filter(n=>inPeriod(n.receivedAt)&&(!q||norm([n.subject,n.sender,n.preview].join(' ')).includes(norm(q)))).sort((a,b)=>(b.receivedAt||'').localeCompare(a.receivedAt||''));
   html=`<div class="newshead"><b>${esc(myName?t.yournews(myName):t.newsletters)}</b><button id="changename">${myName?t.change:t.addname}</button></div>`
-   +list.map((n,i)=>`<div class="prow" data-news="${n.id}">${n.logo?`<img src="${n.logo}" alt="">`:''}
+   +groupByMonth(list,n=>n.receivedAt,n=>`<div class="prow" data-news="${n.id}">${n.logo?`<img src="${n.logo}" alt="">`:''}
    <div><b>${esc(personalize(n.subject))}</b><span>${esc(n.sender)} · ${esc((n.receivedAt||'').slice(0,10))}</span>
-   <span>${esc(personalize(n.preview||'').slice(0,110))}</span></div></div>`).join('')+(list.length?'':`<div class="empty">${t.nonews}</div>`);
- }else{let list=DATA.offers.filter(o=>matches(o,q));
+   <span>${esc(personalize(n.preview||'').slice(0,110))}</span></div></div>`)+(list.length?'':`<div class="empty">${(selYear!=='all'||selMonth!=='all')?t.noneperiod:t.nonews}</div>`);
+ }else{let list=DATA.offers.filter(o=>matches(o,q)&&inPeriod(offerDate(o)));
   if(filter!=='all')list=list.filter(o=>{const p=prog(o.programSlug)||{};return p.type===filter||p.scope===filter});
   if(plat!=='all')list=list.filter(o=>o.platform===plat||(plat==='x'&&o.platform==='twitter'));
-  html=list.map(card).join('')||`<div class="empty">${t.none}</div>`}
+  html=(list.length?((selYear!=='all'||selMonth!=='all')
+   ?groupByMonth([...list].sort((a,b)=>offerDate(b).localeCompare(offerDate(a))),offerDate,card)
+   :list.map(card).join('')):`<div class="empty">${(selYear!=='all'||selMonth!=='all')?t.noneperiod:t.none}</div>`)}
  $('main').innerHTML=html;
  document.querySelectorAll('[data-prog]').forEach(e=>e.onclick=()=>{$('q').value=e.dataset.prog;tab='today';render();scrollTo(0,0)});
  document.querySelectorAll('[data-news]').forEach(e=>e.onclick=()=>openNews(+e.dataset.news));

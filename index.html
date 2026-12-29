@@ -17,7 +17,7 @@ button{font-family:inherit}
 /* ---------- Sticky white header, bare green emblem ---------- */
 .topbar{position:sticky;top:0;z-index:20;height:calc(64px + env(safe-area-inset-top));padding:env(safe-area-inset-top) var(--pad-x) 0;
  background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
-.logo{width:62px;height:auto;object-fit:contain;display:block}
+.logo{width:56px;height:56px;display:block;flex:0 0 auto}
 .lang{margin-inline-start:auto;background:#fff;color:var(--ink);border:1px solid #D8D8D8;border-radius:999px;
  padding:8px 18px;font-weight:600;font-size:14px;cursor:pointer;min-height:38px}
 .lang:active{border-color:var(--green);color:var(--green)}
@@ -49,6 +49,15 @@ h1{font-size:34px;line-height:1.1;letter-spacing:-.4px;margin:0 0 10px;font-weig
  display:inline-flex;gap:7px;align-items:center;cursor:pointer}
 .atag i{font-style:normal;font-weight:800}
 .clearall{background:none;border:0;color:var(--green);font-weight:700;font-size:13px;cursor:pointer;padding:6px 2px}
+
+/* ---------- One-tap quick categories ---------- */
+.quickrow{display:flex;gap:9px;overflow-x:auto;padding:14px 0 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.quickrow::-webkit-scrollbar{display:none}
+.qchip{flex:0 0 auto;min-height:50px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);
+ background:#fff;color:var(--ink);font-size:16px;font-weight:700;cursor:pointer}
+.qchip.on{background:var(--green);border-color:var(--green);color:#fff}
+.qchip.more{border-color:var(--green);color:var(--green);display:inline-flex;align-items:center;gap:8px}
+.qchip.more .fcount{background:var(--green);color:#fff}
 
 /* ---------- Sections like saudia.com ---------- */
 .sec{padding:48px var(--pad-x) 52px;background:#fff}
@@ -104,7 +113,7 @@ ul.det li::marker{color:var(--green)}
 
 /* ---------- Footer: centred emblem, generous white ---------- */
 footer{background:#fff;text-align:center;padding:52px var(--pad-x) 44px;border-top:1px solid var(--line)}
-footer img{width:96px;height:auto;object-fit:contain}
+footer .flogo{width:104px;height:104px}
 footer .fname{margin-top:14px;font-weight:800;font-size:17px;color:var(--green)}
 footer .fsub{margin-top:5px;color:var(--grey);font-size:13.5px}
 
@@ -131,12 +140,12 @@ nav svg{width:24px;height:24px}
  border-radius:50%;font-size:15px;color:var(--ink);cursor:pointer;font-weight:700}
 .sheetbody{overflow-y:auto;padding:4px 20px 16px;-webkit-overflow-scrolling:touch}
 .fsec{margin-top:24px}
-.fsec h3{font-size:13px;letter-spacing:.6px;text-transform:uppercase;color:var(--green);margin:0 0 12px;font-weight:800}
-[dir=rtl] .fsec h3{letter-spacing:0;font-size:14.5px}
+.fsec h3{font-size:19px;color:var(--ink);margin:0 0 13px;font-weight:800}
+[dir=rtl] .fsec h3{font-size:19px}
 .fopts{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .fopts.months{grid-template-columns:repeat(3,1fr)}
 .fopt{display:flex;align-items:center;justify-content:space-between;gap:7px;background:var(--sand);border:1.5px solid transparent;
- border-radius:12px;padding:13px 14px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;min-height:54px;text-align:start}
+ border-radius:14px;padding:15px 16px;font-size:16.5px;font-weight:700;color:var(--ink);cursor:pointer;min-height:62px;text-align:start}
 .fopt .lab{display:flex;align-items:center;gap:8px;min-width:0}
 .fopt img{width:19px;height:19px;border-radius:4px;flex:0 0 auto}
 .fopt .c{font-size:12.5px;color:var(--grey);background:#fff;border-radius:999px;padding:3px 9px;font-weight:700;flex:0 0 auto}
@@ -160,7 +169,7 @@ nav svg{width:24px;height:24px}
 .namegate{position:fixed;inset:0;z-index:50;color:var(--ink);display:flex;align-items:center;justify-content:center;
  padding:24px;background:var(--sand)}
 .namegate .box{width:100%;max-width:380px;text-align:center;background:#fff;border-radius:var(--radius-card);padding:44px 28px 34px}
-.namegate img{width:104px;height:auto;object-fit:contain}
+.namegate .glogo{width:118px;height:118px}
 .namegate h2{font-size:27px;margin:26px 0 6px;color:var(--ink);font-weight:800}
 .namegate p{color:var(--grey);font-size:14.5px;margin:0 0 22px;line-height:1.55}
 .namegate input{width:100%;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--field);
@@ -175,7 +184,7 @@ nav svg{width:24px;height:24px}
 </style></head><body>
 <div class="wrap">
 <header class="topbar">
-  <img class="logo" src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="Saudia">
+  <svg class="logo" viewBox="0 0 24 24" fill="#006C35" role="img" aria-label="Saudia"><path d="M14.759 5.065c.9467.2206 1.5774.709 1.5774.709s-.5652-.8898-1.4944-1.2994c-.6905-.3046-1.3669-.3084-1.8968-.2284.0425-.085.0968-.1617.1663-.2254.163-.15.3462-.2365.3462-.2365s-.3924-.0987-.7332.0296c-.1759.0663-.3144.1633-.419.2553a2.8126 2.8126 0 0 0-.0561-.2997c-.0403-.1636-.233-.5137-.2496-.5435-.0165.0299-.2093.38-.2495.5435a2.8656 2.8656 0 0 0-.0562.2997c-.1045-.092-.243-.189-.419-.2553-.3408-.1283-.7332-.0296-.7332-.0296s.1833.0864.3463.2365c.0695.0638.1238.1404.1663.2254-.53-.08-1.2063-.0762-1.8968.2284-.9293.4096-1.4944 1.2994-1.4944 1.2994s.6306-.4884 1.5773-.709c.4664-.1084.899-.1047 1.2687-.0558-.5924.129-1.4224.4374-2.0342 1.2166-.5328.6783-.6693 1.627-.6693 1.627s.4324-.554 1.1608-1.172a5.3466 5.3466 0 0 1 1.2083-.773c-.4536.4305-.6782 1.091-.769 1.3414-.2762.7628-.0991 1.6102-.0991 1.6102s.1166-.5536.5411-1.2737c.3025-.5135.6921-.9026 1.0187-1.1704-.3908 1.4485.0125 2.8744.0125 2.8744s.2446-1.0975.6126-2.0282c.1566-.396.3362-.6952.5082-.9193.1721.2241.3517.5232.5083.9193.368.9307.6125 2.0282.6125 2.0282s.4033-1.4259.0125-2.8744c.3266.2678.7163.6569 1.0188 1.1704.4245.72.5411 1.2737.5411 1.2737s.177-.8474-.0992-1.6102c-.0908-.2504-.3154-.9109-.7688-1.3415a5.3497 5.3497 0 0 1 1.2082.7732c.7284.618 1.1607 1.172 1.1607 1.172s-.1364-.9488-.6693-1.627c-.6117-.7793-1.4418-1.0878-2.0343-1.2167.3696-.049.8023-.0526 1.2687.0559zM11.257 9.9964.1124 7.7623c-.0887-.0176-.1485.088-.0877.1547l3.5377 3.9094c1.0824-.1919 2.1748-.2009 3.2488.0342 1.6084.352 3.1082 1.0626 4.5816 1.7776zm-3.0057 7.0091-.6383-.7071c.4314-.2386.861-.4798 1.2878-.7262.7147-.4125 1.4164-.8508 2.1327-1.2622-1.6736-.961-2.9471-1.5586-4.0263-1.9281-1.089-.4295-2.2841-.5153-3.4447-.5554l4.0445 4.4695c-.0184.014-.153.1136-.377.246-1.339.7925-2.1517.9026-3.2395.983 1.0017.2088 1.4249.4835 2.892.1527.5157-.1161 1.3428-.649 1.3711-.6673l3.4057 3.7637-.2149-5.7579c-.8341.501-1.6592 1.0165-2.4817 1.5383m3.7805-6.558-.136 3.6418c1.4735-.715 2.9733-1.4256 4.5819-1.7776 1.0738-.235 2.1662-.226 3.2486-.0342l3.5377-3.9093c.0607-.0668.001-.1724-.0876-.1547m-3.4501 4.064-4.0445 4.4695c.0184.014.153.1136.377.2459 1.339.7926 2.1517.9027 3.2395.983-1.0016.209-1.4249.4836-2.892.1528-.5157-.1161-1.3428-.649-1.371-.6674l-3.4058 3.7638.2149-5.7579c1.0759.6445 2.134 1.3178 3.193 1.9894l.6383-.7072a80.1445 80.1445 0 0 1-1.2877-.7262c-.7147-.4125-1.4164-.8508-2.1327-1.2622 1.9488-1.1083 3.051-1.5941 4.0263-1.928 1.089-.4296 2.284-.5154 3.4447-.5555"/></svg>
   <button class="lang" id="langbtn">العربية</button>
 </header>
 <section class="herohead">
@@ -189,15 +198,12 @@ nav svg{width:24px;height:24px}
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
   <input class="search" id="q" type="search">
  </div>
- <button class="filterbtn" id="openfilters" aria-haspopup="dialog">
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.4" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2.4" fill="currentColor" stroke="none"/></svg>
-  <span id="filterlbl"></span><span class="fcount" id="fcount"></span>
- </button>
 </div>
+<div class="quickrow" id="quickrow"></div>
 <div class="activebar" id="activebar"></div>
 </section>
 <main id="main"></main>
-<footer><img src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="Saudia"><div class="fname" id="footname"></div><div class="fsub" id="footsub"></div></footer>
+<footer><svg class="flogo" viewBox="0 0 24 24" fill="#006C35" role="img" aria-label="Saudia"><path d="M14.759 5.065c.9467.2206 1.5774.709 1.5774.709s-.5652-.8898-1.4944-1.2994c-.6905-.3046-1.3669-.3084-1.8968-.2284.0425-.085.0968-.1617.1663-.2254.163-.15.3462-.2365.3462-.2365s-.3924-.0987-.7332.0296c-.1759.0663-.3144.1633-.419.2553a2.8126 2.8126 0 0 0-.0561-.2997c-.0403-.1636-.233-.5137-.2496-.5435-.0165.0299-.2093.38-.2495.5435a2.8656 2.8656 0 0 0-.0562.2997c-.1045-.092-.243-.189-.419-.2553-.3408-.1283-.7332-.0296-.7332-.0296s.1833.0864.3463.2365c.0695.0638.1238.1404.1663.2254-.53-.08-1.2063-.0762-1.8968.2284-.9293.4096-1.4944 1.2994-1.4944 1.2994s.6306-.4884 1.5773-.709c.4664-.1084.899-.1047 1.2687-.0558-.5924.129-1.4224.4374-2.0342 1.2166-.5328.6783-.6693 1.627-.6693 1.627s.4324-.554 1.1608-1.172a5.3466 5.3466 0 0 1 1.2083-.773c-.4536.4305-.6782 1.091-.769 1.3414-.2762.7628-.0991 1.6102-.0991 1.6102s.1166-.5536.5411-1.2737c.3025-.5135.6921-.9026 1.0187-1.1704-.3908 1.4485.0125 2.8744.0125 2.8744s.2446-1.0975.6126-2.0282c.1566-.396.3362-.6952.5082-.9193.1721.2241.3517.5232.5083.9193.368.9307.6125 2.0282.6125 2.0282s.4033-1.4259.0125-2.8744c.3266.2678.7163.6569 1.0188 1.1704.4245.72.5411 1.2737.5411 1.2737s.177-.8474-.0992-1.6102c-.0908-.2504-.3154-.9109-.7688-1.3415a5.3497 5.3497 0 0 1 1.2082.7732c.7284.618 1.1607 1.172 1.1607 1.172s-.1364-.9488-.6693-1.627c-.6117-.7793-1.4418-1.0878-2.0343-1.2167.3696-.049.8023-.0526 1.2687.0559zM11.257 9.9964.1124 7.7623c-.0887-.0176-.1485.088-.0877.1547l3.5377 3.9094c1.0824-.1919 2.1748-.2009 3.2488.0342 1.6084.352 3.1082 1.0626 4.5816 1.7776zm-3.0057 7.0091-.6383-.7071c.4314-.2386.861-.4798 1.2878-.7262.7147-.4125 1.4164-.8508 2.1327-1.2622-1.6736-.961-2.9471-1.5586-4.0263-1.9281-1.089-.4295-2.2841-.5153-3.4447-.5554l4.0445 4.4695c-.0184.014-.153.1136-.377.246-1.339.7925-2.1517.9026-3.2395.983 1.0017.2088 1.4249.4835 2.892.1527.5157-.1161 1.3428-.649 1.3711-.6673l3.4057 3.7637-.2149-5.7579c-.8341.501-1.6592 1.0165-2.4817 1.5383m3.7805-6.558-.136 3.6418c1.4735-.715 2.9733-1.4256 4.5819-1.7776 1.0738-.235 2.1662-.226 3.2486-.0342l3.5377-3.9093c.0607-.0668.001-.1724-.0876-.1547m-3.4501 4.064-4.0445 4.4695c.0184.014.153.1136.377.2459 1.339.7926 2.1517.9027 3.2395.983-1.0016.209-1.4249.4836-2.892.1528-.5157-.1161-1.3428-.649-1.371-.6674l-3.4058 3.7638.2149-5.7579c1.0759.6445 2.134 1.3178 3.193 1.9894l.6383-.7072a80.1445 80.1445 0 0 1-1.2877-.7262c-.7147-.4125-1.4164-.8508-2.1327-1.2622 1.9488-1.1083 3.051-1.5941 4.0263-1.928 1.089-.4296 2.284-.5154 3.4447-.5555"/></svg><div class="fname" id="footname"></div><div class="fsub" id="footsub"></div></footer>
 </div>
 <nav id="tabs"></nav>
 <div class="sheetwrap" id="sheetwrap" role="dialog" aria-modal="true">
@@ -231,7 +237,7 @@ period:'Period',year:'Year',month:'Month',allmonths:'All months',
 months:['January','February','March','April','May','June','July','August','September','October','November','December'],
 monthsShort:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
 noneperiod:'Nothing in this period yet.',published:'Published',
-filters:'Filters',sector:'Sector',todayTitle:"Today's offers",todaySub:'The latest verified offers from official pages and social accounts.',programsSub:'Saudi & global loyalty programs, biggest first.',newsSub:'The exact newsletters, as they arrived.',platform:'Platform',apply:'Show results',clear:'Clear all',clearone:'Clear'},
+filters:'Filters',more:'More filters',done:'Done',sector:'Sector',todayTitle:"Today's offers",todaySub:'The latest verified offers from official pages and social accounts.',programsSub:'Saudi & global loyalty programs, biggest first.',newsSub:'The exact newsletters, as they arrived.',platform:'Platform',apply:'Done',clear:'Clear all',clearone:'Clear'},
 ar:{brand:'كل عروض الولاء',title:'كل عروض الولاء',sub:'العروض الحالية من برامج الولاء السعودية والعالمية — من الصفحات والحسابات الرسمية.',
 search:'ابحث عن برنامج أو شريك…',today:'اليوم',programs:'البرامج',news:'النشرات',
 all:'الكل',airline:'طيران',non:'غير طيران',saudi:'السعودية',global:'عالمي',view:'شوف العرض ↗',ends:'ينتهي',offers:'عرض',
@@ -242,9 +248,8 @@ period:'الفترة',year:'السنة',month:'الشهر',allmonths:'كل ال�
 months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'],
 monthsShort:['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'],
 noneperiod:'ما فيه شيء بهالفترة للحين.',published:'نُشر',
-filters:'الفلاتر',sector:'القطاع',todayTitle:'عروض اليوم',todaySub:'أحدث العروض الموثقة من الصفحات والحسابات الرسمية.',programsSub:'برامج الولاء السعودية والعالمية، الأكبر أولًا.',newsSub:'النشرات كما وصلت بالضبط.',platform:'المنصة',apply:'عرض النتائج',clear:'مسح الكل',clearone:'مسح'}};
+filters:'الفلاتر',more:'فلاتر أكثر',done:'تم',sector:'القطاع',todayTitle:'عروض اليوم',todaySub:'أحدث العروض الموثقة من الصفحات والحسابات الرسمية.',programsSub:'برامج الولاء السعودية والعالمية، الأكبر أولًا.',newsSub:'النشرات كما وصلت بالضبط.',platform:'المنصة',apply:'تم',clear:'مسح الكل',clearone:'مسح'}};
 let lang='en',tab='today',filter='all',plat='all',DATA=null,NEWS=[],selYear='all',selMonth='all';
-let draft=null; /* {filter,plat,selYear,selMonth} while the sheet is open */
 let myName=localStorage.getItem('loyaltyName')||'';
 const personalize=v=>myName?String(v??'').replace(/\bMooath\b/g,myName):String(v??'');
 const personalizeHtml=v=>myName?String(v??'').replace(/\bMooath\b/g,esc(myName)):String(v??'');
@@ -278,7 +283,7 @@ function card(o){const t=T[lang];
  <a class="view" href="${esc(o.sourceUrl)}" target="_blank" rel="noopener">${t.view}</a></div></article>`}
 
 /* ---------- Filters: one button + bottom sheet ---------- */
-const activeCount=()=>(filter!=='all')+(plat!=='all')+(selYear!=='all')+(selMonth!=='all');
+const activeCount=()=>(plat!=='all')+(selYear!=='all')+(selMonth!=='all');
 function sectorOpts(){const t=T[lang];
  return [['all',t.all],['airline',t.airline],['non_airline',t.non],['saudi',t.saudi],['global',t.global]]}
 function sectorCount(k){if(k==='all')return DATA.offers.length;
@@ -287,18 +292,16 @@ function platCount(k){if(k==='all')return DATA.offers.length;
  return DATA.offers.filter(o=>o.platform===k||(k==='x'&&o.platform==='twitter')).length}
 function periodDates(){return (tab==='news'?NEWS.map(n=>n.receivedAt):DATA.offers.map(offerDate)).filter(Boolean)}
 function optBtn(group,k,label,count,icon){
- const on=draft[group]===k;
+ const on=({plat,selYear,selMonth})[group]===k;
  return `<button class="fopt ${on?'on':''}" data-g="${group}" data-k="${k}" aria-pressed="${on}">
   <span class="lab">${icon||''}${esc(label)}</span><span class="c">${count}</span></button>`}
-function renderSheet(){const t=T[lang];if(!draft)return;
+function renderSheet(){const t=T[lang];
  $('sheettitle').textContent=t.filters;$('sheetclear').textContent=t.clear;$('sheetapply').textContent=t.apply;
  const dates=periodDates();
  const years=[...new Set(['2025','2026',...dates.map(d=>d.slice(0,4))])].sort();
- const md=dates.filter(d=>draft.selYear==='all'||d.startsWith(draft.selYear));
+ const md=dates.filter(d=>selYear==='all'||d.startsWith(selYear));
  $('sheetbody').innerHTML=
-  `<section class="fsec"><h3>${t.sector}</h3><div class="fopts">${
-    sectorOpts().map(([k,v])=>optBtn('filter',k,v,sectorCount(k))).join('')}</div></section>`
- +`<section class="fsec"><h3>${t.platform}</h3><div class="fopts">${
+  `<section class="fsec"><h3>${t.platform}</h3><div class="fopts">${
     ['all','website','instagram','x','facebook','tiktok','linkedin','youtube'].map(k=>{
      const x=k==='all'?[t.all,'']:PLAT[k];
      const ic=x[1]&&x[1].startsWith('http')?`<img src="${x[1]}" alt="">`:(x[1]?`<span>${x[1]}</span>`:'');
@@ -310,12 +313,13 @@ function renderSheet(){const t=T[lang];if(!draft)return;
     optBtn('selMonth','all',t.allmonths,md.length)
     +t.monthsShort.map((m,i)=>{const mm=String(i+1).padStart(2,'0');
       return optBtn('selMonth',mm,m,md.filter(d=>d.slice(5,7)===mm).length)}).join('')}</div></section>`;
- document.querySelectorAll('.fopt').forEach(e=>e.onclick=()=>{draft[e.dataset.g]=e.dataset.k;renderSheet()})}
-function openSheet(){draft={filter,plat,selYear,selMonth};renderSheet();
+ document.querySelectorAll('.fopt').forEach(e=>e.onclick=()=>{const g=e.dataset.g;
+  if(g==='plat')plat=e.dataset.k;if(g==='selYear')selYear=e.dataset.k;if(g==='selMonth')selMonth=e.dataset.k;
+  renderSheet();render()})}
+function openSheet(){renderSheet();
  $('sheetwrap').classList.add('open');document.body.style.overflow='hidden'}
-function closeSheet(){draft=null;$('sheetwrap').classList.remove('open');document.body.style.overflow=''}
+function closeSheet(){$('sheetwrap').classList.remove('open');document.body.style.overflow=''}
 function renderActiveBar(){const t=T[lang],tags=[];
- if(filter!=='all')tags.push(['filter',(sectorOpts().find(([k])=>k===filter)||[])[1]]);
  if(plat!=='all')tags.push(['plat',(PLAT[plat]||[])[0]]);
  if(selYear!=='all')tags.push(['selYear',selYear]);
  if(selMonth!=='all')tags.push(['selMonth',t.months[+selMonth-1]]);
@@ -326,11 +330,17 @@ function renderActiveBar(){const t=T[lang],tags=[];
   if(e.dataset.clear==='filter')filter='all';if(e.dataset.clear==='plat')plat='all';
   if(e.dataset.clear==='selYear')selYear='all';if(e.dataset.clear==='selMonth')selMonth='all';render()});
  const ca=$('clearall');if(ca)ca.onclick=()=>{filter=plat=selYear=selMonth='all';render()};
- const fc=$('fcount'),n=activeCount();fc.textContent=n;fc.className='fcount'+(n?' show':'')}
+ const fc=$('fcount');if(fc){const n=activeCount();fc.textContent=n;fc.className='fcount'+(n?' show':'')}}
 
+function renderQuick(){const t=T[lang];
+ $('quickrow').innerHTML=sectorOpts().map(([k,v])=>
+  `<button class="qchip ${filter===k?'on':''}" data-q="${k}" aria-pressed="${filter===k}">${esc(v)}</button>`).join('')
+  +`<button class="qchip more" id="openfilters" aria-haspopup="dialog">⚙ ${t.more}<span class="fcount" id="fcount"></span></button>`;
+ document.querySelectorAll('[data-q]').forEach(e=>e.onclick=()=>{filter=e.dataset.q;render()});
+ $('openfilters').onclick=()=>{if(DATA)openSheet()}}
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
  $('langbtn').textContent=lang==='en'?'العربية':'English';$('title').textContent=t.title;$('footname').textContent=t.title;$('footsub').textContent=t.sub;
- $('subtitle').textContent=t.sub;$('q').placeholder=t.search;$('filterlbl').textContent=t.filters;
+ $('subtitle').textContent=t.sub;$('q').placeholder=t.search;renderQuick();
  $('updated').textContent=DATA?`${t.updated} ${esc((DATA.generatedAt||'').slice(0,16).replace('T',' '))} UTC`:'';
  renderActiveBar();
  const q=$('q').value;let html='';
@@ -368,7 +378,7 @@ function openNews(id){const n=NEWS.find(x=>x.id===id);if(!n)return;const t=T[lan
  <iframe sandbox="" srcdoc="${esc(content)}"></iframe></div>`}
 function showNameGate(editing){const t=T[lang];
  $('namegate').innerHTML=`<div class="namegate"><button class="lang" id="gatelang">${lang==='en'?'العربية':'English'}</button>
- <div class="box"><img src="https://www.google.com/s2/favicons?domain=saudia.com&sz=128" alt="AlFursan">
+ <div class="box"><svg class="glogo" viewBox="0 0 24 24" fill="#006C35" role="img" aria-label="Saudia"><path d="M14.759 5.065c.9467.2206 1.5774.709 1.5774.709s-.5652-.8898-1.4944-1.2994c-.6905-.3046-1.3669-.3084-1.8968-.2284.0425-.085.0968-.1617.1663-.2254.163-.15.3462-.2365.3462-.2365s-.3924-.0987-.7332.0296c-.1759.0663-.3144.1633-.419.2553a2.8126 2.8126 0 0 0-.0561-.2997c-.0403-.1636-.233-.5137-.2496-.5435-.0165.0299-.2093.38-.2495.5435a2.8656 2.8656 0 0 0-.0562.2997c-.1045-.092-.243-.189-.419-.2553-.3408-.1283-.7332-.0296-.7332-.0296s.1833.0864.3463.2365c.0695.0638.1238.1404.1663.2254-.53-.08-1.2063-.0762-1.8968.2284-.9293.4096-1.4944 1.2994-1.4944 1.2994s.6306-.4884 1.5773-.709c.4664-.1084.899-.1047 1.2687-.0558-.5924.129-1.4224.4374-2.0342 1.2166-.5328.6783-.6693 1.627-.6693 1.627s.4324-.554 1.1608-1.172a5.3466 5.3466 0 0 1 1.2083-.773c-.4536.4305-.6782 1.091-.769 1.3414-.2762.7628-.0991 1.6102-.0991 1.6102s.1166-.5536.5411-1.2737c.3025-.5135.6921-.9026 1.0187-1.1704-.3908 1.4485.0125 2.8744.0125 2.8744s.2446-1.0975.6126-2.0282c.1566-.396.3362-.6952.5082-.9193.1721.2241.3517.5232.5083.9193.368.9307.6125 2.0282.6125 2.0282s.4033-1.4259.0125-2.8744c.3266.2678.7163.6569 1.0188 1.1704.4245.72.5411 1.2737.5411 1.2737s.177-.8474-.0992-1.6102c-.0908-.2504-.3154-.9109-.7688-1.3415a5.3497 5.3497 0 0 1 1.2082.7732c.7284.618 1.1607 1.172 1.1607 1.172s-.1364-.9488-.6693-1.627c-.6117-.7793-1.4418-1.0878-2.0343-1.2167.3696-.049.8023-.0526 1.2687.0559zM11.257 9.9964.1124 7.7623c-.0887-.0176-.1485.088-.0877.1547l3.5377 3.9094c1.0824-.1919 2.1748-.2009 3.2488.0342 1.6084.352 3.1082 1.0626 4.5816 1.7776zm-3.0057 7.0091-.6383-.7071c.4314-.2386.861-.4798 1.2878-.7262.7147-.4125 1.4164-.8508 2.1327-1.2622-1.6736-.961-2.9471-1.5586-4.0263-1.9281-1.089-.4295-2.2841-.5153-3.4447-.5554l4.0445 4.4695c-.0184.014-.153.1136-.377.246-1.339.7925-2.1517.9026-3.2395.983 1.0017.2088 1.4249.4835 2.892.1527.5157-.1161 1.3428-.649 1.3711-.6673l3.4057 3.7637-.2149-5.7579c-.8341.501-1.6592 1.0165-2.4817 1.5383m3.7805-6.558-.136 3.6418c1.4735-.715 2.9733-1.4256 4.5819-1.7776 1.0738-.235 2.1662-.226 3.2486-.0342l3.5377-3.9093c.0607-.0668.001-.1724-.0876-.1547m-3.4501 4.064-4.0445 4.4695c.0184.014.153.1136.377.2459 1.339.7926 2.1517.9027 3.2395.983-1.0016.209-1.4249.4836-2.892.1528-.5157-.1161-1.3428-.649-1.371-.6674l-3.4058 3.7638.2149-5.7579c1.0759.6445 2.134 1.3178 3.193 1.9894l.6383-.7072a80.1445 80.1445 0 0 1-1.2877-.7262c-.7147-.4125-1.4164-.8508-2.1327-1.2622 1.9488-1.1083 3.051-1.5941 4.0263-1.928 1.089-.4296 2.284-.5154 3.4447-.5555"/></svg>
  <h2>${t.entername}</h2><p>${t.namesub}</p><input id="nameinput" type="text" autocomplete="name" value="${esc(myName)}" placeholder="${t.entername}">
  <button class="go" id="namego">${t.cont}</button><br><button class="skip" id="nameskip">${t.skip}</button></div></div>`;
  const inp=$('nameinput');inp.focus();
@@ -380,12 +390,10 @@ function showNameGate(editing){const t=T[lang];
 if(!myName&&!localStorage.getItem('loyaltyNameSkipped'))showNameGate(false);
 $('langbtn').onclick=()=>{lang=lang==='en'?'ar':'en';render()};
 $('q').addEventListener('input',render);
-$('openfilters').onclick=()=>{if(DATA)openSheet()};
 $('scrim').onclick=closeSheet;$('sheetclose').onclick=closeSheet;
-$('sheetclear').onclick=()=>{draft={filter:'all',plat:'all',selYear:'all',selMonth:'all'};renderSheet()};
-$('sheetapply').onclick=()=>{if(draft){filter=draft.filter;plat=draft.plat;selYear=draft.selYear;selMonth=draft.selMonth}
- closeSheet();render();scrollTo({top:0,behavior:'smooth'})};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&draft)closeSheet()});
+$('sheetclear').onclick=()=>{plat=selYear=selMonth='all';renderSheet();render()};
+$('sheetapply').onclick=()=>{closeSheet()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet()});
 Promise.all([fetch('data.json').then(r=>r.json()),fetch('newsletters.json').then(r=>r.json()).catch(()=>({newsletters:[]}))])
  .then(([d,n])=>{DATA=d;NEWS=n.newsletters||[];render()});
 </script></body></html>
